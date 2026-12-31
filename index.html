@@ -52,7 +52,6 @@ body{
   font:16px/1.65 'IBM Plex Sans Arabic',sans-serif;
 }
 
-/* ====== حركة خفيفة وسلسة ====== */
 @keyframes pageFadeIn{
   from{opacity:.85}
   to{opacity:1}
@@ -61,7 +60,7 @@ main > *{
   animation:pageFadeIn .2s ease-out;
 }
 
-/* ====== الشريط العلوي الجديد (صفّين خفيفين وسريعين بدون blur) ====== */
+/* ====== الشريط العلوي ====== */
 header.site-header{
   position:sticky;top:0;z-index:100;
   background:var(--header-bg);
@@ -116,37 +115,35 @@ header.site-header{
   font-size:19px;line-height:1;cursor:pointer;
 }
 
-/* قائمة الروابط المنسدلة (تُفتح بالضغط على ☰) */
+/* الروابط ظاهرة بالعرض على الكمبيوتر ومخفية داخل ☰ على الهاتف */
 .nav-links{
   display:flex;max-width:1200px;margin:0 auto;padding:4px 16px 8px;
   flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;
   border-top:1px solid var(--line);
 }
-@media (max-width:860px){
-  .nav-links{display:none;flex-direction:column;align-items:stretch;}
-  .nav-links.open{display:flex;}
-}
-.nav-links.open{display:flex}
 .nav-btn{
   background:transparent;border:1.5px solid transparent;color:var(--ink);
-  font:600 14.5px/1.3 'IBM Plex Sans Arabic',sans-serif;
-  padding:10px 14px;border-radius:10px;cursor:pointer;text-align:right;
+  font:600 14px/1.3 'IBM Plex Sans Arabic',sans-serif;
+  padding:8px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;
 }
 .nav-btn:hover{background:rgba(43,127,150,.08);color:var(--sea-dark)}
 .nav-btn.active{
   background:rgba(43,127,150,.12);border-color:rgba(43,127,150,.35);color:var(--sea-dark);
 }
+@media (max-width:860px){
+  .nav-links{display:none;flex-direction:column;align-items:stretch;}
+  .nav-links.open{display:flex;}
+  .nav-btn{text-align:right;border-radius:10px;}
+}
 
-/* الصف الثاني: شريط البحث البيضاوي + زر بحث */
+/* الصف الثاني: البحث */
 .header-row-2{
   max-width:1200px;margin:0 auto;padding:4px 16px 12px;
   display:flex;align-items:center;gap:8px;position:relative;
 }
-.search-input-wrap{
-  flex:1;position:relative;display:flex;align-items:center;
-}
+.search-input-wrap{flex:1;position:relative;display:flex;align-items:center}
 .search-input-wrap input{
-  width:100%;margin:0;padding:10px 16px 10px 16px;
+  width:100%;margin:0;padding:10px 16px;
   border:1.5px solid var(--line);border-radius:999px;
   background:var(--surface-alt);color:var(--ink);
   font:14px/1.3 'IBM Plex Sans Arabic',sans-serif;
@@ -189,7 +186,7 @@ section{
   padding:22px;margin-bottom:18px;
   box-shadow:0 4px 16px rgba(27,46,56,.05);
 }
-.sub-page{max-width:920px;margin:0 auto}
+.sub-page{max-width:960px;margin:0 auto}
 
 /* ====== Hero بعمودين ====== */
 .hero-split{
@@ -207,17 +204,11 @@ section{
   content:'';display:inline-block;width:28px;height:2px;background:var(--coral);border-radius:2px;
 }
 @media (max-width:860px){.hero-kicker::before{display:none}}
-.hero-title{
-  margin:0 0 8px;font-size:48px;font-weight:700;color:var(--sea-dark);line-height:1.18;
-}
+.hero-title{margin:0 0 8px;font-size:48px;font-weight:700;color:var(--sea-dark);line-height:1.18}
 @media (max-width:600px){.hero-title{font-size:36px}}
-.hero-ayah{
-  margin:0 0 14px;font-size:22px;font-weight:700;color:var(--coral);line-height:1.6;
-}
+.hero-ayah{margin:0 0 14px;font-size:22px;font-weight:700;color:var(--coral);line-height:1.6}
 @media (max-width:600px){.hero-ayah{font-size:18.5px}}
-.hero-desc{
-  margin:0 0 22px;font-size:16px;line-height:1.9;color:var(--muted);max-width:560px;
-}
+.hero-desc{margin:0 0 22px;font-size:16px;line-height:1.9;color:var(--muted);max-width:560px}
 @media (max-width:860px){.hero-desc{margin:0 auto 20px}}
 .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 @media (max-width:860px){.hero-actions{justify-content:center}}
@@ -234,23 +225,19 @@ section{
 }
 .btn-pill-alt:hover{border-color:var(--sea)}
 
-.hero-visual{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-}
+.hero-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .tugra-circle{
   width:210px;height:210px;border-radius:50%;margin-bottom:14px;
   padding:6px;background:linear-gradient(135deg,var(--sea),var(--coral));
   box-shadow:0 10px 24px rgba(43,127,150,.18);
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-.tugra-circle img{
-  width:100%;height:100%;border-radius:50%;object-fit:cover;background:#faf7f0;
-}
+.tugra-circle img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#faf7f0}
 @media (max-width:600px){.tugra-circle{width:170px;height:170px}}
 .hero-visual-name{font-size:28px;font-weight:700;color:var(--sea-dark);margin:0 0 2px}
 .hero-visual-author{font-size:16.5px;font-weight:700;color:var(--coral);letter-spacing:.7px;direction:ltr;margin:0}
 
-/* ====== بطاقات أقسام المنصة (5 أقسام متناسقة) ====== */
+/* ====== بطاقات أقسام المنصة ====== */
 .compact-sections{
   display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px;
 }
@@ -269,16 +256,17 @@ section{
 .compact-card h3{margin:0;font-size:15px;color:var(--ink)}
 .compact-card p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
 
-/* ====== مربع الصورة المتغيرة ====== */
-.spotlight-frame{
-  background:#ffffff;border:1.5px solid var(--line);border-radius:18px;
-  min-height:180px;display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;margin-bottom:18px;
+/* ====== بطاقة خطة التخصص في الصفحة الرئيسية ====== */
+.study-plan-banner{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:18px;
+  padding:28px 22px;text-align:center;margin-bottom:18px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(27,46,56,.04);
 }
-.spotlight-frame img{width:100%;height:100%;max-height:360px;object-fit:cover;display:block}
-.spotlight-blank{width:100%;height:180px;background:#ffffff}
+.study-plan-banner:hover{border-color:var(--sea)}
+.study-plan-banner h3{margin:0 0 6px;font-size:20px;color:var(--sea-dark)}
+.study-plan-banner p{margin:0 0 12px;font-size:14.5px;color:var(--muted)}
 
-/* ====== بطاقات الروابط مع QR Code ====== */
+/* ====== بطاقات الروابط مع QR Code في قسم التحديثات ====== */
 .qr-links-grid{
   display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px;text-align:right;
 }
@@ -287,8 +275,7 @@ section{
   background:var(--surface-alt);border:1.5px solid var(--line);border-radius:14px;
   padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
-.qr-link-info h4{margin:0 0 4px;font-size:15.5px;color:var(--sea-dark)}
-.qr-link-info p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.qr-link-info h4{margin:0 0 10px;font-size:15.5px;color:var(--sea-dark)}
 .qr-link-btn{
   display:inline-block;background:var(--sea);color:#fff;text-decoration:none;
   padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;
@@ -299,6 +286,27 @@ section{
 }
 .qr-img-box img{width:100%;height:100%;object-fit:contain}
 
+/* ====== شبكة قسم الإجراءات العمليّة (5 مجموعات + بحث) ====== */
+.proc-search{
+  width:100%;margin:0 0 14px;padding:11px 16px;
+  border:1.5px solid var(--line);border-radius:999px;
+  background:var(--surface-alt);color:var(--ink);
+  font:14.5px/1.3 'IBM Plex Sans Arabic',sans-serif;
+}
+.proc-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;
+}
+@media (max-width:820px){.proc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.proc-grid{grid-template-columns:1fr}}
+.proc-card{
+  background:var(--surface-alt);border:1.5px solid var(--line);border-radius:14px;
+  padding:15px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+  text-align:right;
+}
+.proc-card:hover{border-color:var(--sea)}
+.proc-card h4{margin:0;font-size:14.5px;color:var(--ink);line-height:1.45}
+.proc-card .proc-en{font-size:12px;color:var(--muted);direction:ltr;text-align:right}
+
 /* ====== التذييل ====== */
 .site-footer{
   background:#1b3845;color:#e8f1f4;border-radius:18px;
@@ -308,7 +316,7 @@ section{
 .site-footer p{margin:0;font-size:13.5px;opacity:.88;line-height:1.7}
 .brand-home{text-align:center;color:var(--coral);font-weight:600;font-size:13px;margin-top:12px;letter-spacing:.5px;direction:ltr}
 
-/* ====== نافذة الملاحظات البسيطة ====== */
+/* ====== نافذة الملاحظات ====== */
 .modal-overlay{
   position:fixed;inset:0;background:rgba(15,25,32,.55);z-index:200;
   display:none;align-items:center;justify-content:center;padding:16px;
@@ -347,8 +355,8 @@ section{
 .coming-soon-box h2{margin:0 0 8px;color:var(--sea-dark);font-size:24px}
 .coming-soon-box p{margin:0 0 18px;color:var(--muted);font-size:15.5px}
 
-.ref-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
-.ref-tab{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 15px;font:600 13.5px/1.2 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+.ref-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.ref-tab{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13px/1.2 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
 .ref-tab:hover{border-color:var(--sea)}
 .ref-tab.active{background:var(--sea);border-color:var(--sea);color:#fff}
 .calc-card{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--surface-alt);margin-bottom:14px}
@@ -458,7 +466,6 @@ button:disabled{opacity:.5;cursor:default}
 <body>
 
 <header class="site-header">
-  <!-- الصف الأول: الشعار + زر ملاحظاتك + شارك + الوضع الليلي + القائمة -->
   <div class="header-row-1">
     <div class="nav-brand" onclick="renderHome()" role="button" tabindex="0">
       <img src="Gemini_Generated_Image_c9ef75574bb91485.jpeg" alt="شعار مشكاة" class="nav-brand-img">
@@ -480,17 +487,15 @@ button:disabled{opacity:.5;cursor:default}
     </div>
   </div>
 
-  <!-- القائمة المنسدلة -->
   <nav class="nav-links" id="navLinks">
     <button type="button" class="nav-btn active" data-nav="home" onclick="renderHome()">الرئيسية</button>
     <button type="button" class="nav-btn" data-nav="semesters" onclick="renderSemestersHub()">قسم الفصول الدراسية</button>
-    <button type="button" class="nav-btn" data-nav="procedures" onclick="renderReferences('iv')">قسم الإجراءات العمليّة</button>
+    <button type="button" class="nav-btn" data-nav="procedures" onclick="renderProceduresHub('all')">قسم الإجراءات العمليّة</button>
     <button type="button" class="nav-btn" data-nav="courses" onclick="renderComingSoon('courses','قسم المواد الجامعيّة')">قسم المواد الجامعيّة</button>
-    <button type="button" class="nav-btn" data-nav="notes" onclick="renderNotesHub()">قسم الشروحات والملخصات</button>
-    <button type="button" class="nav-btn" data-nav="updates" onclick="renderComingSoon('updates','التحديثات')">التحديثات</button>
+    <button type="button" class="nav-btn" data-nav="notes" onclick="renderComingSoon('notes','قسم الشروحات والملخصات')">قسم الشروحات والملخصات</button>
+    <button type="button" class="nav-btn" data-nav="updates" onclick="renderUpdatesHub()">التحديثات</button>
   </nav>
 
-  <!-- الصف الثاني: البحث + زر بحث -->
   <div class="header-row-2">
     <div class="search-input-wrap">
       <input type="search" id="globalSearch" placeholder="عن ماذا تبحث ؟">
@@ -505,7 +510,6 @@ button:disabled{opacity:.5;cursor:default}
 <button id="backToTop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ للأعلى</button>
 <div id="toast"></div>
 
-<!-- نافذة صندوق ملاحظاتك -->
 <div class="modal-overlay" id="feedbackModal">
   <div class="modal-card">
     <h3>ملاحظاتك لنا</h3>
@@ -531,18 +535,55 @@ var $=function(id){return document.getElementById(id)},
 
 var GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbxa9V-1lxB4HGbqrr37bVj6f9W4eeyDXHSvdT6h3Q2qTzrfVHAA97REnaGjec7Q_i5R9A/exec';
 
-/* صورة الطغراء المعتمدة */
 var TUGRA_IMG = 'Gemini_Generated_Image_c9ef75574bb91485.jpeg';
 
-/* مصفوفة الصور المتغيرة — اتركها فارغة لتبقى بيضاء فارغة، أو أضف روابط صورك مستقبلاً */
-var FEATURED_IMAGES = [];
-
-/* الروابط المهمة مع QR Code — عدّل الروابط هنا لاحقاً بسهولة */
+/* روابط قسم التحديثات (بدون أوصاف تحت المربع، ومع QR تلقائي لكل رابط) */
 var IMPORTANT_LINKS = [
-  {title:'مجموعة واتساب منصة مِشْكَاة',desc:'لمتابعة التحديثات والمناقشات.',url:''},
-  {title:'صفحة كلية التمريض (فيسبوك)',desc:'الإعلانات الرسمية والأخبار.',url:''},
-  {title:'بوابة الطالب (Student Portal)',desc:'الدخول إلى الجدول والعلامات.',url:''},
-  {title:'نظام التعليم الإلكتروني (Moodle)',desc:'المحاضرات والواجبات.',url:''}
+  {title:'واتساب مِشْكَاة',url:''},
+  {title:'مجتمع كلية التمريض - واتساب',url:'https://chat.whatsapp.com/DqLI8zCP3Eb9yIqXAj1M3B'},
+  {title:'فيسبوك كلية التمريض',url:'https://www.facebook.com/share/g/1EjaP22Exg/'},
+  {title:'بوابة الطالب',url:'https://student.aabu.edu.jo/nreg/SignOut'},
+  {title:'مودل آل البيت',url:'https://aabu.site/'}
+];
+
+/* عناصر قسم الإجراءات العمليّة (5 مجموعات) */
+var PROCEDURE_GROUPS = [
+  {id:'calc',label:'الحاسبات والتحويلات'},
+  {id:'refs',label:'القيم والمراجع'},
+  {id:'fund',label:'الأساسيات ومكافحة العدوى'},
+  {id:'dev',label:'الأجهزة والأنابيب والسوائل'},
+  {id:'assess',label:'التقييم السريري'}
+];
+
+var PROCEDURE_ITEMS = [
+  /* 1. الحاسبات والتحويلات */
+  {g:'calc',ar:'معدل التسريب الوريدي',en:'IV Drip Rate',ready:true,fn:function(){renderProcedureTool('iv');}},
+  {g:'calc',ar:'حساب معدل نبض التخطيط',en:'ECG Heart Rate',ready:true,fn:function(){renderProcedureTool('ecg');}},
+  {g:'calc',ar:'تحويل الوحدات الطبية',en:'Unit Conversions',ready:true,fn:function(){renderProcedureTool('conv');}},
+  /* 2. القيم والمراجع */
+  {g:'refs',ar:'العلامات الحيوية',en:'Vital Signs',ready:true,fn:function(){renderProcedureTool('vs');}},
+  {g:'refs',ar:'قيم المختبر المرجعية',en:'Lab Ranges',ready:true,fn:function(){renderProcedureTool('labs');}},
+  {g:'refs',ar:'اختصارات الأدوية',en:'Medication Abbreviations',ready:true,fn:function(){renderProcedureTool('abbr');}},
+  {g:'refs',ar:'المصطلحات والاختصارات الطبية',en:'Medical Terminology',ready:false},
+  /* 3. الأساسيات ومكافحة العدوى */
+  {g:'fund',ar:'أنواع اللفافات',en:'Bandage',ready:false},
+  {g:'fund',ar:'الغسل والتعقيم',en:'Asepsis',ready:false},
+  {g:'fund',ar:'اللباس الوقائي والقفازات',en:'Gown & Gloves (PPE)',ready:false},
+  {g:'fund',ar:'أماكن قياس النبض',en:'Pulse Sites',ready:false},
+  {g:'fund',ar:'أنواع ترتيب السرير',en:'Bed Making',ready:false},
+  {g:'fund',ar:'وضعيات المرضى',en:'Patient Positioning',ready:false},
+  {g:'fund',ar:'أنواع ميزان الحرارة',en:'Thermometers',ready:false},
+  /* 4. الأجهزة والأنابيب والسوائل */
+  {g:'dev',ar:'أنواع الإبر والحقن',en:'Injections',ready:false},
+  {g:'dev',ar:'أنواع وأحجام الكانيولا',en:'Cannula',ready:false},
+  {g:'dev',ar:'أنواع وأحجام الأجهزة التنفسية',en:'Respiratory Devices',ready:false},
+  {g:'dev',ar:'أنواع السوائل الوريدية',en:'IV Fluids',ready:false},
+  {g:'dev',ar:'أنواع الأنبوب الأنفي المعدي',en:'NG Tube',ready:false},
+  /* 5. التقييم السريري */
+  {g:'assess',ar:'خطوات عمل تخطيط القلب',en:'ECG Steps',ready:false},
+  {g:'assess',ar:'الحالات النفسية والإدراكية',en:'Mental & Cognitive Status',ready:false},
+  {g:'assess',ar:'أشكال الصدر غير الطبيعية و AP:TR',en:'Abnormal Chest Shapes',ready:false},
+  {g:'assess',ar:'الفحص البدني وأصوات القلب والرئة',en:'Physical Assessment & Sounds',ready:false}
 ];
 
 function showToast(txt){
@@ -572,16 +613,13 @@ function submitFeedback(){
   showToast('شكراً لك، تم تسجيل ملاحظتك');
 }
 
-/* ====== نظام الإيقاف المؤقت عن بُعد (بالخلفية بدون تعطيل فتح الموقع) ====== */
 function showMaintenance(customMsg){
   IS_MAINTENANCE = true;
   var hdr = document.querySelector('header.site-header');
   if (hdr) hdr.style.display = 'none';
   var topBtn = $('backToTop');
   if (topBtn) topBtn.style.display = 'none';
-
-  var m = $('main');
-  m.innerHTML = '';
+  var m = $('main');m.innerHTML = '';
   var s = el('section', null, 'sub-page coming-soon-box');
   s.appendChild(el('div', '🛠️', 'cs-icon'));
   s.appendChild(el('h2', 'الموقع موقوف حالياً'));
@@ -612,17 +650,18 @@ function runSearchQuery(q){
     {t:'قسم الفصول الدراسية',sub:'الأسئلة والحالات',fn:function(){renderSemestersHub();}},
     {t:'خانة الأسئلة (Questions)',sub:'Adult - I MCQ',fn:function(){renderCourses();}},
     {t:'صفحة الحالات (Cases)',sub:'21 حالة سريرية',fn:function(){renderCaseStep1();}},
-    {t:'قسم الإجراءات العمليّة',sub:'حاسبات وقيم مرجعية',fn:function(){renderReferences('iv');}},
-    {t:'معدل التسريب الوريدي (IV Drip Rate)',sub:'حاسبة',fn:function(){renderReferences('iv');}},
-    {t:'حساب تخطيط القلب (ECG Heart Rate)',sub:'حاسبة',fn:function(){renderReferences('ecg');}},
-    {t:'تحويل الوحدات (Unit Conversions)',sub:'حاسبة',fn:function(){renderReferences('conv');}},
-    {t:'العلامات الحيوية (Vital Signs)',sub:'مرجع',fn:function(){renderReferences('vs');}},
-    {t:'قيم المختبر المرجعية (Lab Ranges)',sub:'مرجع',fn:function(){renderReferences('labs');}},
-    {t:'اختصارات الأدوية (Abbreviations)',sub:'مرجع',fn:function(){renderReferences('abbr');}},
+    {t:'قسم الإجراءات العمليّة',sub:'حاسبات وإجراءات',fn:function(){renderProceduresHub('all');}},
+    {t:'قسم الأدوية (Drug Guide)',sub:'صفحة منفصلة',fn:function(){renderComingSoon('procedures','قسم الأدوية (Drug Guide)');}},
+    {t:'خطة التخصص',sub:'قريباً',fn:function(){renderComingSoon('home','خطة التخصص');}},
     {t:'قسم المواد الجامعيّة',sub:'قريباً',fn:function(){renderComingSoon('courses','قسم المواد الجامعيّة');}},
-    {t:'قسم الشروحات والملخصات',sub:'روابط وملفات',fn:function(){renderNotesHub();}},
-    {t:'التحديثات',sub:'قريباً',fn:function(){renderComingSoon('updates','التحديثات');}}
+    {t:'قسم الشروحات والملخصات',sub:'قريباً',fn:function(){renderComingSoon('notes','قسم الشروحات والملخصات');}},
+    {t:'التحديثات',sub:'روابط مهمة',fn:function(){renderUpdatesHub();}}
   ];
+  PROCEDURE_ITEMS.forEach(function(p){
+    items.push({t:p.ar+' ('+p.en+')',sub:'إجراء عملي',fn:function(){
+      if(p.ready&&p.fn)p.fn();else renderComingSoon('procedures',p.ar+' ('+p.en+')');
+    }});
+  });
   MEDICAL_CASES.forEach(function(c){
     items.push({t:c.ar+' ('+c.en+')',sub:'حالة سريرية',fn:function(){renderCaseStep2(c);}});
   });
@@ -645,7 +684,6 @@ function runSearchQuery(q){
 }
 function triggerSearch(){var gs=$('globalSearch');if(gs)runSearchQuery(gs.value);}
 
-/* ====== الوضع الليلي/النهاري + قائمة الهاتف + البحث السريع ====== */
 document.addEventListener('DOMContentLoaded',function(){
   var toggle=$('menuToggle'),nav=$('navLinks'),themeBtn=$('themeToggle');
   if(toggle&&nav){toggle.onclick=function(){nav.classList.toggle('open');};}
@@ -832,7 +870,7 @@ function call(ok,fail){
   };
 }
 
-/* ====== الرئيسية: Split Hero + الطغراء المعتمدة + 5 بطاقات ====== */
+/* ====== الرئيسية ====== */
 function renderHome(){
   if(IS_MAINTENANCE)return;
   setActiveNav('home');
@@ -846,7 +884,7 @@ function renderHome(){
   textCol.appendChild(el('p','مساحةٌ صُنعت لتبني علمًا نافعًا، وأثرًا يبقى، علمٌ يُشارك، وتجربةٌ تُنقل، لتكون الفائدة أعمّ والخطوات للأمام أوثق.','hero-desc'));
   var acts=el('div',null,'hero-actions');
   var b1=el('button','قسم الفصول الدراسية ←','btn-pill-main');b1.onclick=function(){renderSemestersHub();};
-  var b2=el('button','قسم الإجراءات العمليّة','btn-pill-alt');b2.onclick=function(){renderReferences('iv');};
+  var b2=el('button','قسم الإجراءات العمليّة','btn-pill-alt');b2.onclick=function(){renderProceduresHub('all');};
   acts.appendChild(b1);acts.appendChild(b2);textCol.appendChild(acts);
   hero.appendChild(textCol);
 
@@ -864,31 +902,28 @@ function renderHome(){
   var strip=el('div',null,'compact-sections');
   [
     {icon:'📚',title:'الفصول الدراسية',sub:'اختبارات وحالات سريرية',fn:function(){renderSemestersHub();}},
-    {icon:'🧮',title:'قسم الإجراءات العمليّة',sub:'حاسبات وقيم مرجعية',fn:function(){renderReferences('iv');}},
+    {icon:'🧮',title:'قسم الإجراءات العمليّة',sub:'حاسبات وإجراءات',fn:function(){renderProceduresHub('all');}},
     {icon:'🎓',title:'قسم المواد الجامعيّة',sub:'قريباً ..',fn:function(){renderComingSoon('courses','قسم المواد الجامعيّة');}},
-    {icon:'📝',title:'الشروحات والملخصات',sub:'روابط ومصادر وQR',fn:function(){renderNotesHub();}},
-    {icon:'🔔',title:'التحديثات',sub:'قريباً ..',fn:function(){renderComingSoon('updates','التحديثات');}}
+    {icon:'📝',title:'الشروحات والملخصات',sub:'قريباً ..',fn:function(){renderComingSoon('notes','قسم الشروحات والملخصات');}},
+    {icon:'🔔',title:'التحديثات',sub:'',fn:function(){renderUpdatesHub();}}
   ].forEach(function(item){
     var card=el('div',null,'compact-card');
     card.appendChild(el('div',item.icon,'compact-icon'));
     var txt=el('div');
     txt.appendChild(el('h3',item.title));
-    txt.appendChild(el('p',item.sub));
+    if(item.sub)txt.appendChild(el('p',item.sub));
     card.appendChild(txt);
     card.onclick=item.fn;
     strip.appendChild(card);
   });
   m.appendChild(strip);
 
-  var frame=el('div',null,'spotlight-frame');
-  if(FEATURED_IMAGES.length>0){
-    var chosen=FEATURED_IMAGES[Math.floor(Math.random()*FEATURED_IMAGES.length)];
-    var im=document.createElement('img');
-    im.src=chosen;im.alt='مِشْكَاة';frame.appendChild(im);
-  }else{
-    frame.appendChild(el('div',null,'spotlight-blank'));
-  }
-  m.appendChild(frame);
+  var planCard=el('div',null,'study-plan-banner');
+  planCard.appendChild(el('h3','خطة التخصص'));
+  planCard.appendChild(el('p','( قريباً .. ) — شرح مبسّط لكل مادة ومساق وماذا يُؤخذ فيه.'));
+  planCard.appendChild(el('span','قريباً ..','status-pill'));
+  planCard.onclick=function(){renderComingSoon('home','خطة التخصص');};
+  m.appendChild(planCard);
 
   var footer=el('footer',null,'site-footer');
   footer.appendChild(el('h4','مِشْكَاة — منصة تمريضية تعليمية'));
@@ -899,21 +934,20 @@ function renderHome(){
   window.scrollTo(0,0);
 }
 
-/* ====== قسم الشروحات والملخصات (مع بطاقات الروابط وQR Code) ====== */
-function renderNotesHub(){
+/* ====== قسم التحديثات (مع الروابط والـ QR التلقائي) ====== */
+function renderUpdatesHub(){
   if(IS_MAINTENANCE)return;
-  setActiveNav('notes');
+  setActiveNav('updates');
   var m=$('main');m.innerHTML='';
   var s=el('section',null,'sub-page');
-  s.appendChild(el('h2','قسم الشروحات والملخصات','section-heading'));
-  s.appendChild(el('p','( قريباً .. ) — نعمل على تجهيز الشروحات والملفات، وهنا ستجد الروابط المهمة مع رمز QR لكل رابط.','section-sub'));
+  s.appendChild(el('h2','التحديثات','section-heading'));
+  s.appendChild(el('p','أبرز الروابط المهمة وإعلانات المنصة والكلية للوصول السريع','section-sub'));
 
   var grid=el('div',null,'qr-links-grid');
   IMPORTANT_LINKS.forEach(function(item){
     var card=el('div',null,'qr-link-card');
     var info=el('div',null,'qr-link-info');
     info.appendChild(el('h4',item.title));
-    info.appendChild(el('p',item.desc));
     if(item.url){
       var a=document.createElement('a');
       a.href=item.url;a.target='_blank';a.rel='noopener';
@@ -945,60 +979,73 @@ function renderNotesHub(){
   window.scrollTo(0,0);
 }
 
-/* ====== قسم الفصول الدراسية ====== */
-function renderSemestersHub(){
+/* ====== قسم الإجراءات العمليّة (5 مجموعات + بحث + قسم الأدوية منفصل) ====== */
+function renderProceduresHub(activeGroup){
   if(IS_MAINTENANCE)return;
-  setActiveNav('semesters');
-  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
-  s.appendChild(el('h2','قسم الفصول الدراسية','section-heading'));
-  s.appendChild(el('p','حيّاكم الله جميعاً، كل سؤال وحالة هنا فرصة لمراجعة معلومة مهمة والاستعداد بشكل أكبر للامتحان.','intro'));
-  s.appendChild(el('p','يمكنك اختيار خانة الأسئلة (Questions) لاختبارات الاختيار من متعدد مع تصحيح فوري وحفظ النتيجة، أو الدخول إلى صفحة الحالات السريرية (Cases).','desc'));
-
-  var grid=el('div',null,'home-grid');
-  var qCard=el('div',null,'hub-card');
-  qCard.appendChild(el('h3','خانة الأسئلة (Questions)'));
-  qCard.appendChild(el('p','اختبارات MCQ حسب المساق والموضوع مع تصحيح فوري وتفسير للإجابات.'));
-  qCard.appendChild(el('span','Adult - I جاهز','status-pill ready'));
-  qCard.onclick=function(){renderCourses();};
-  grid.appendChild(qCard);
-
-  var cCard=el('div',null,'hub-card');
-  cCard.appendChild(el('h3','صفحة الحالات (Cases)'));
-  cCard.appendChild(el('p','Adult - I — تشخيصات ناندا والتدخلات حسب المعطيات السريرية (21 حالة).'));
-  cCard.appendChild(el('span','غير جاهز حالياً — قيد التعديل','status-pill'));
-  cCard.onclick=function(){renderCaseStep1();};
-  grid.appendChild(cCard);
-
-  s.appendChild(grid);
-  var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome();};s.appendChild(homeBtn);
-  s.appendChild(el('div','made by IIO_OI7','brand-home'));
-  m.appendChild(s);
-  window.scrollTo(0,0);
-}
-
-/* ====== قريباً ====== */
-function renderComingSoon(navKey,titleText){
-  if(IS_MAINTENANCE)return;
-  setActiveNav(navKey);
+  setActiveNav('procedures');
   var m=$('main');m.innerHTML='';
-  var s=el('section',null,'sub-page coming-soon-box');
-  s.appendChild(el('div','⏳','cs-icon'));
-  s.appendChild(el('h2',titleText));
-  s.appendChild(el('p','( قريباً .. ) — نعمل على تجهيز هذا القسم ليُضاف قريباً بإذن الله.'));
-  var back=el('button','العودة للصفحة الرئيسية','btn-pill-alt');
-  back.onclick=function(){renderHome();};
-  s.appendChild(back);
-  m.appendChild(s);
-  window.scrollTo(0,0);
+  var s=el('section',null,'sub-page');
+  s.appendChild(el('h2','قسم الإجراءات العمليّة','section-heading'));
+  s.appendChild(el('p','اختر المجموعة أو ابحث مباشرة عن الإجراء أو الحاسبة المطلوبة.','section-sub'));
+
+  var search=el('input',null,'proc-search');
+  search.type='search';
+  search.placeholder='ابحث في الإجراءات العمليّة...';
+  s.appendChild(search);
+
+  var tabs=el('div',null,'ref-tabs');
+  var allBtn=el('button','الكل','ref-tab'+(activeGroup==='all'?' active':''));
+  allBtn.type='button';allBtn.onclick=function(){renderProceduresHub('all');};
+  tabs.appendChild(allBtn);
+  PROCEDURE_GROUPS.forEach(function(g){
+    var b=el('button',g.label,'ref-tab'+(activeGroup===g.id?' active':''));
+    b.type='button';b.onclick=function(){renderProceduresHub(g.id);};
+    tabs.appendChild(b);
+  });
+  s.appendChild(tabs);
+
+  var drugBanner=el('div',null,'hub-card');
+  drugBanner.style.marginBottom='14px';
+  drugBanner.appendChild(el('h3','💊 قسم الأدوية (Drug Guide)'));
+  drugBanner.appendChild(el('span','صفحة منفصلة — قريباً ..','status-pill'));
+  drugBanner.onclick=function(){renderComingSoon('procedures','قسم الأدوية (Drug Guide)');};
+  s.appendChild(drugBanner);
+
+  var grid=el('div',null,'proc-grid');
+  function fillGrid(){
+    var q=(search.value||'').trim().toLowerCase();
+    grid.innerHTML='';
+    PROCEDURE_ITEMS.filter(function(it){
+      var okG=(activeGroup==='all'||it.g===activeGroup);
+      var okQ=(!q||it.ar.toLowerCase().indexOf(q)!==-1||it.en.toLowerCase().indexOf(q)!==-1);
+      return okG&&okQ;
+    }).forEach(function(it){
+      var card=el('div',null,'proc-card');
+      var top=el('div');
+      top.appendChild(el('h4',it.ar));
+      top.appendChild(el('div',it.en,'proc-en'));
+      card.appendChild(top);
+      card.appendChild(el('span',it.ready?'جاهز':'قريباً ..','status-pill'+(it.ready?' ready':'')));
+      card.onclick=function(){
+        if(it.ready&&it.fn)it.fn();
+        else renderComingSoon('procedures',it.ar+' ('+it.en+')');
+      };
+      grid.appendChild(card);
+    });
+  }
+  search.oninput=fillGrid;
+  fillGrid();
+  s.appendChild(grid);
+
+  var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome();};s.appendChild(homeBtn);
+  m.appendChild(s);window.scrollTo(0,0);
 }
 
-/* ====== قسم الإجراءات العمليّة ====== */
-function renderReferences(tab){
+function renderProcedureTool(tab){
   if(IS_MAINTENANCE)return;
   setActiveNav('procedures');
   var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
   s.appendChild(el('h2','قسم الإجراءات العمليّة','section-heading'));
-  s.appendChild(el('p','حاسبات تمريضية تفاعلية ومراجع سريعة للمراجعة السريرية قبل الامتحان أو التدريب.','section-sub'));
 
   var tabs=el('div',null,'ref-tabs');
   [
@@ -1010,7 +1057,7 @@ function renderReferences(tab){
     {id:'abbr',label:'اختصارات الأدوية'}
   ].forEach(function(d){
     var b=el('button',d.label,'ref-tab'+(tab===d.id?' active':''));
-    b.type='button';b.onclick=function(){renderReferences(d.id);};
+    b.type='button';b.onclick=function(){renderProcedureTool(d.id);};
     tabs.appendChild(b);
   });
   s.appendChild(tabs);
@@ -1108,7 +1155,53 @@ function renderReferences(tab){
     body.appendChild(list);
   }
   s.appendChild(body);
+  var backBtn=el('button','العودة لقائمة الإجراءات العمليّة','alt');backBtn.onclick=function(){renderProceduresHub('all');};s.appendChild(backBtn);
   var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome();};s.appendChild(homeBtn);
+  m.appendChild(s);window.scrollTo(0,0);
+}
+
+/* ====== قسم الفصول الدراسية ====== */
+function renderSemestersHub(){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('semesters');
+  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+  s.appendChild(el('h2','قسم الفصول الدراسية','section-heading'));
+  s.appendChild(el('p','حيّاكم الله جميعاً، كل سؤال وحالة هنا فرصة لمراجعة معلومة مهمة والاستعداد بشكل أكبر للامتحان.','intro'));
+  s.appendChild(el('p','يمكنك اختيار خانة الأسئلة (Questions) لاختبارات الاختيار من متعدد مع تصحيح فوري وحفظ النتيجة، أو الدخول إلى صفحة الحالات السريرية (Cases).','desc'));
+
+  var grid=el('div',null,'home-grid');
+  var qCard=el('div',null,'hub-card');
+  qCard.appendChild(el('h3','خانة الأسئلة (Questions)'));
+  qCard.appendChild(el('p','اختبارات MCQ حسب المساق والموضوع مع تصحيح فوري وتفسير للإجابات.'));
+  qCard.appendChild(el('span','Adult - I جاهز','status-pill ready'));
+  qCard.onclick=function(){renderCourses();};
+  grid.appendChild(qCard);
+
+  var cCard=el('div',null,'hub-card');
+  cCard.appendChild(el('h3','صفحة الحالات (Cases)'));
+  cCard.appendChild(el('p','Adult - I — تشخيصات ناندا والتدخلات حسب المعطيات السريرية (21 حالة).'));
+  cCard.appendChild(el('span','غير جاهز حالياً — قيد التعديل','status-pill'));
+  cCard.onclick=function(){renderCaseStep1();};
+  grid.appendChild(cCard);
+
+  s.appendChild(grid);
+  var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome();};s.appendChild(homeBtn);
+  s.appendChild(el('div','made by IIO_OI7','brand-home'));
+  m.appendChild(s);window.scrollTo(0,0);
+}
+
+/* ====== قريباً ====== */
+function renderComingSoon(navKey,titleText){
+  if(IS_MAINTENANCE)return;
+  setActiveNav(navKey);
+  var m=$('main');m.innerHTML='';
+  var s=el('section',null,'sub-page coming-soon-box');
+  s.appendChild(el('div','⏳','cs-icon'));
+  s.appendChild(el('h2',titleText));
+  s.appendChild(el('p','( قريباً .. ) — نعمل على تجهيز هذا القسم ليُضاف قريباً بإذن الله.'));
+  var back=el('button','العودة للصفحة الرئيسية','btn-pill-alt');
+  back.onclick=function(){renderHome();};
+  s.appendChild(back);
   m.appendChild(s);window.scrollTo(0,0);
 }
 
@@ -1382,7 +1475,6 @@ function send(isEarly){
   }).submit(studentKey,currentCat,sessionAnswers,isEarly);
 }
 
-/* ====== عرض الصفحة الرئيسية فوراً + فحص الصيانة بالخلفية كل 25 ثانية ====== */
 renderHome();
 checkMaintenanceStatus();
 setInterval(checkMaintenanceStatus, 25000);
