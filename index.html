@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مِشْكَاة — منصة تمريضية تعليمية</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b2e38;
+  --muted:#526570;
+  --sea:#2b7f96;
+  --sea-dark:#1e5d6f;
+  --coral:#d96c7c;
+  --line:#dce6ea;
+  --ok:#15803d;
+  --okbg:#dcfce7;
+  --bad:#b91c1c;
+  --badbg:#fee2e2;
+  --warn:#92400e;
+  --warnbg:#fef3c7;
+  --surface:#ffffff;
+  --surface-alt:#fbfdfe;
+  --header-bg:rgba(255,255,255,.94);
+  --body-bg:radial-gradient(circle at 18% 22%, #fde4e8 0%, transparent 45%),
+            radial-gradient(circle at 82% 18%, #d9f0f4 0%, transparent 48%),
+            linear-gradient(180deg,#f8f5f9 0%,#eef6f8 60%,#e3f0f4 100%);
+}
+
+body.dark-mode{
+  --ink:#e6eef2;
+  --muted:#a6bcc6;
+  --sea:#4fa9c2;
+  --sea-dark:#7ac6db;
+  --coral:#e88291;
+  --line:#2b414d;
+  --surface:#18262e;
+  --surface-alt:#131f26;
+  --header-bg:rgba(19,31,38,.94);
+  --body-bg:linear-gradient(180deg,#0f1920 0%,#14222a 100%);
+  --okbg:#113621;
+  --badbg:#3d1818;
+  --warnbg:#3b2d12;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--body-bg) fixed;
+  color:var(--ink);
+  font:16px/1.65 'IBM Plex Sans Arabic',sans-serif;
+  transition:background .3s ease,color .3s ease;
+}
+
+/* ====== حركة التنقل السلس الهادئة ====== */
+@keyframes pageFadeIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+main > *{
+  animation:pageFadeIn .45s cubic-bezier(.16,1,.3,1);
+}
+
+/* ====== الشريط العلوي ====== */
+header.site-header{
+  position:sticky;top:0;z-index:100;
+  background:var(--header-bg);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 12px rgba(27,46,56,.06);
+  transition:background .3s ease;
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--ink);flex-shrink:0;
+}
+.nav-brand-logo{
+  height:38px;padding:0 12px;border-radius:12px;
+  background:linear-gradient(135deg,var(--sea),var(--coral));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:13.5px;font-weight:700;letter-spacing:.6px;direction:ltr;
+  box-shadow:0 4px 10px rgba(43,127,150,.22);white-space:nowrap;
+}
+.nav-brand-text strong{font-size:19px;font-weight:700;color:var(--sea-dark);display:block;line-height:1.15}
+.nav-brand-text small{font-size:11px;color:var(--muted);display:block;line-height:1.2}
+
+.nav-links{
+  display:flex;align-items:center;gap:4px;flex-wrap:wrap;
+}
+.nav-btn{
+  background:transparent;border:1.5px solid transparent;color:var(--ink);
+  font:600 13.5px/1.3 'IBM Plex Sans Arabic',sans-serif;
+  padding:7px 12px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.nav-btn:hover{background:rgba(43,127,150,.1);color:var(--sea-dark)}
+.nav-btn.active{
+  background:rgba(43,127,150,.14);border-color:rgba(43,127,150,.38);color:var(--sea-dark);
+}
+
+.nav-tools{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  background:var(--surface);border:1.5px solid var(--line);color:var(--ink);
+  border-radius:999px;width:36px;height:36px;display:inline-flex;align-items:center;
+  justify-content:center;font-size:16px;cursor:pointer;transition:.2s;
+}
+.icon-btn:hover{border-color:var(--sea)}
+
+.menu-toggle{
+  display:none;background:var(--surface);border:1.5px solid var(--line);
+  color:var(--sea-dark);border-radius:10px;padding:6px 10px;font-size:19px;line-height:1;cursor:pointer;
+}
+
+/* شريط البحث السريع */
+.search-bar-wrap{
+  max-width:1200px;margin:0 auto;padding:0 20px 10px;position:relative;
+}
+.search-bar-wrap input{
+  width:100%;margin:0;padding:9px 14px;border:1.5px solid var(--line);
+  border-radius:999px;background:var(--surface-alt);color:var(--ink);
+  font:14px/1.3 'IBM Plex Sans Arabic',sans-serif;
+}
+.search-results{
+  position:absolute;right:20px;left:20px;top:44px;z-index:120;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.14);max-height:280px;overflow-y:auto;display:none;
+}
+.search-results.show{display:block}
+.search-res-item{
+  padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;
+}
+.search-res-item:last-child{border-bottom:0}
+.search-res-item:hover{background:rgba(43,127,150,.08)}
+.search-res-item small{color:var(--muted);font-size:12px}
+
+@media (max-width:940px){
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+  .nav-links{
+    display:none;width:100%;flex-direction:column;align-items:stretch;
+    padding:8px 0 6px;border-top:1px solid var(--line);order:4;
+  }
+  .nav-links.open{display:flex}
+  .nav-btn{text-align:right;border-radius:10px;padding:10px 12px;font-size:15px}
+}
+
+/* ====== الحاوية الرئيسية ====== */
+main{max-width:1180px;margin:0 auto;padding:24px 20px 54px}
+section{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;margin-bottom:18px;
+  box-shadow:0 8px 26px rgba(27,46,56,.06);
+}
+.sub-page{max-width:920px;margin:0 auto}
+
+/* ====== Hero بعمودين ====== */
+.hero-split{
+  background:transparent;border:0;box-shadow:none;padding:26px 4px 32px;
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:38px;align-items:center;
+}
+@media (max-width:860px){
+  .hero-split{grid-template-columns:1fr;text-align:center;gap:24px;padding:16px 4px 22px}
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13.5px;font-weight:600;color:var(--sea-dark);margin-bottom:12px;
+}
+.hero-kicker::before{
+  content:'';display:inline-block;width:28px;height:2px;background:var(--coral);border-radius:2px;
+}
+@media (max-width:860px){.hero-kicker::before{display:none}}
+.hero-title{
+  margin:0 0 8px;font-size:50px;font-weight:700;color:var(--sea-dark);line-height:1.18;
+}
+@media (max-width:600px){.hero-title{font-size:36px}}
+.hero-ayah{
+  margin:0 0 14px;font-size:23px;font-weight:700;color:var(--coral);line-height:1.6;
+}
+@media (max-width:600px){.hero-ayah{font-size:19px}}
+.hero-desc{
+  margin:0 0 24px;font-size:16.5px;line-height:1.9;color:var(--muted);max-width:560px;
+}
+@media (max-width:860px){.hero-desc{margin:0 auto 22px}}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.hero-actions{justify-content:center}}
+.btn-pill-main{
+  background:linear-gradient(90deg,var(--coral),var(--sea));
+  color:#fff;border:0;border-radius:999px;
+  padding:13px 28px;font:600 15.5px/1.2 'IBM Plex Sans Arabic',sans-serif;
+  cursor:pointer;box-shadow:0 8px 20px rgba(43,127,150,.22);transition:.2s;
+}
+.btn-pill-main:hover{transform:translateY(-2px)}
+.btn-pill-alt{
+  background:var(--surface);color:var(--sea-dark);border:1.5px solid rgba(43,127,150,.4);
+  border-radius:999px;padding:12px 26px;
+  font:600 15.5px/1.2 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;transition:.2s;
+}
+.btn-pill-alt:hover{border-color:var(--sea)}
+
+.hero-visual{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+}
+.mishkat-emblem{width:200px;height:200px;margin-bottom:14px;filter:drop-shadow(0 14px 24px rgba(43,127,150,.18))}
+@media (max-width:600px){.mishkat-emblem{width:155px;height:155px}}
+.hero-visual-name{font-size:30px;font-weight:700;color:var(--sea-dark);margin:0 0 2px}
+.hero-visual-author{font-size:17px;font-weight:700;color:var(--coral);letter-spacing:.7px;direction:ltr;margin:0}
+
+/* ====== بطاقات أقسام المنصة الأفقية ====== */
+.compact-sections{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;
+}
+@media (max-width:900px){.compact-sections{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.compact-sections{grid-template-columns:1fr}}
+.compact-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:.22s;box-shadow:0 4px 14px rgba(27,46,56,.05);
+}
+.compact-card:hover{border-color:var(--sea);transform:translateY(-2px)}
+.compact-icon{
+  width:42px;height:42px;border-radius:12px;background:rgba(43,127,150,.12);
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+}
+.compact-card h3{margin:0;font-size:15px;color:var(--ink)}
+.compact-card p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* ====== مربع الصورة المتغيرة (أبيض فارغ حالياً) ====== */
+.spotlight-frame{
+  background:#ffffff;
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  min-height:220px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+  box-shadow:0 6px 20px rgba(27,46,56,.05);
+  margin-bottom:18px;
+}
+.spotlight-frame img{
+  width:100%;height:100%;max-height:360px;object-fit:cover;display:block;
+}
+.spotlight-blank{
+  width:100%;height:220px;background:#ffffff;
+}
+
+/* ====== التذييل ====== */
+.site-footer{
+  background:#1b3845;color:#e8f1f4;border-radius:18px;
+  padding:26px 22px 18px;margin-top:20px;text-align:center;
+}
+.site-footer h4{margin:0 0 6px;font-size:18px;color:#fff}
+.site-footer p{margin:0;font-size:13.5px;opacity:.88;line-height:1.7}
+.brand-home{text-align:center;color:var(--coral);font-weight:600;font-size:13px;margin-top:12px;letter-spacing:.5px;direction:ltr}
+
+/* ====== باقي الأنماط الأصلية ====== */
+.section-heading{margin:0 0 6px;font-size:21px;font-weight:700;color:var(--sea-dark);text-align:center}
+.section-sub{margin:0 0 18px;font-size:14.5px;color:var(--muted);text-align:center}
+.home-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+@media (max-width:600px){.home-grid{grid-template-columns:1fr}}
+.hub-card{
+  background:var(--surface-alt);border:1.5px solid var(--line);
+  border-radius:14px;padding:18px;text-align:right;cursor:pointer;transition:.2s;
+  display:flex;flex-direction:column;gap:6px;
+}
+.hub-card:hover{border-color:var(--sea);transform:translateY(-2px)}
+.hub-card h3{margin:0;font-size:16.5px;color:var(--ink)}
+.hub-card p{margin:0;font-size:13.5px;color:var(--muted)}
+.status-pill{display:inline-block;align-self:flex-start;margin-top:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--warnbg);color:var(--warn)}
+.status-pill.ready{background:var(--okbg);color:var(--ok)}
+
+.coming-soon-box{text-align:center;padding:52px 22px}
+.coming-soon-box .cs-icon{font-size:44px;margin-bottom:10px}
+.coming-soon-box h2{margin:0 0 8px;color:var(--sea-dark);font-size:25px}
+.coming-soon-box p{margin:0 0 20px;color:var(--muted);font-size:16px}
+
+.ref-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.ref-tab{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 15px;font:600 13.5px/1.2 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;transition:.2s}
+.ref-tab:hover{border-color:var(--sea)}
+.ref-tab.active{background:var(--sea);border-color:var(--sea);color:#fff}
+.calc-card{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--surface-alt);margin-bottom:14px}
+.calc-card h3{margin:0 0 6px;color:var(--sea-dark);font-size:17px}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+@media (max-width:560px){.calc-grid{grid-template-columns:1fr}}
+.calc-field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.calc-field input,.calc-field select{width:100%;padding:10px 11px;border:1.5px solid var(--line);border-radius:9px;font:14px/1.3 'IBM Plex Sans Arabic',sans-serif;margin-top:0;background:var(--surface);color:var(--ink)}
+.calc-result{margin-top:14px;padding:13px 15px;border-radius:10px;background:rgba(43,127,150,.12);border-right:4px solid var(--sea);font-size:15px;font-weight:600;color:var(--ink);line-height:1.75}
+.ref-item-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media (max-width:600px){.ref-item-list{grid-template-columns:1fr}}
+.ref-item{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--surface-alt);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ref-item strong{font-size:13.5px;color:var(--ink);direction:ltr}
+.ref-item span{font-size:12.5px;color:var(--sea-dark);background:rgba(43,127,150,.12);padding:3px 9px;border-radius:6px;direction:ltr;font-weight:600}
+
+.intro{text-align:center;font-weight:600;margin:0 0 10px;color:var(--ink)}
+.desc{margin:0 0 10px;line-height:1.7}
+.cat-title{text-align:center;font-weight:600;color:var(--ink);margin:14px 0 6px;font-size:15.5px}
+.en{direction:ltr;text-align:left}
+
+.rect-block{border:1.5px solid var(--sea);border-radius:12px;background:var(--surface);margin:12px 0;overflow:hidden}
+.rect-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(43,127,150,.1);border-bottom:1.5px solid var(--line);font-weight:600;gap:8px;flex-wrap:wrap}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
+@media (max-width:560px){.demo-grid{grid-template-columns:1fr}}
+.vs-strip{display:grid;grid-template-columns:repeat(3,1fr)}
+@media (max-width:600px){.vs-strip{grid-template-columns:1fr}}
+.vs-cell{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px;text-align:center}
+.vs-cell .k{font-weight:600;font-size:13.5px;color:var(--sea);margin-bottom:6px}
+.vs-cell .hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+.vs-cell input,.vs-cell select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;font:13.5px/1.3 'IBM Plex Sans Arabic',sans-serif;text-align:center;background:var(--surface-alt);color:var(--ink)}
+.pain-pills,.bp-pills{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.auto-badge{border:1.5px solid var(--line);background:var(--surface-alt);color:var(--muted);border-radius:8px;padding:3px 7px;font-size:11.5px;font-weight:600;user-select:none}
+.auto-badge.active{border-color:var(--sea);background:rgba(43,127,150,.2);color:var(--ink)}
+.bp-box{padding:12px;background:var(--surface-alt);border-top:1px solid var(--line)}
+.bp-auto{margin-top:8px;padding:9px 12px;border-radius:8px;background:rgba(43,127,150,.12);color:var(--ink);font-size:13.5px;font-weight:600}
+
+.chip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}
+@media (max-width:600px){.chip-grid{grid-template-columns:1fr}}
+.item-row{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--surface-alt)}
+.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.item-title{font-size:13.5px;font-weight:600;flex:1;min-width:150px}
+.item-ref{font-size:11.5px;color:var(--muted);background:rgba(43,127,150,.1);padding:3px 7px;border-radius:6px;direction:ltr;text-align:left}
+.item-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.res-inp{flex:1;min-width:120px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;font:13px/1.3 'IBM Plex Sans Arabic',sans-serif;background:var(--surface);color:var(--ink)}
+.res-inp:disabled{opacity:.5}
+.na-item{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);cursor:pointer}
+.yn-group{display:flex;gap:5px;flex-shrink:0}
+.yn-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:7px;padding:4px 9px;font:600 12px/1.2 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+.yn-btn.yes.active{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.yn-btn.no.active{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.yn-btn.na.active{background:#cbd5e1;border-color:#64748b;color:#1e293b}
+.yn-btn:disabled{opacity:.5;cursor:default}
+.interp-tag{font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;display:none}
+.interp-tag.hi{display:block;background:var(--badbg);color:var(--bad)}
+.interp-tag.lo{display:block;background:var(--warnbg);color:var(--warn)}
+.interp-tag.ok{display:block;background:var(--okbg);color:var(--ok)}
+.na-label{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);cursor:pointer;font-weight:400}
+.extra-wrap{padding:0 12px 12px}
+.extra-wrap input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:14.5px/1.4 'IBM Plex Sans Arabic',sans-serif;background:var(--surface);color:var(--ink)}
+
+.alert-box{padding:11px 14px;border-radius:10px;margin:8px 0 12px;font-size:14px;line-height:1.6}
+.alert-warn{background:var(--warnbg);color:var(--warn);border-right:4px solid var(--warn)}
+.alert-ok{background:var(--okbg);color:var(--ok);border-right:4px solid var(--ok)}
+.alert-bad{background:var(--badbg);color:var(--bad);border-right:4px solid var(--bad)}
+.dx-card{border:1.5px solid var(--line);background:var(--surface-alt);border-radius:10px;padding:12px;margin:8px 0}
+.dx-card h4{margin:0 0 4px;color:var(--sea);font-size:15.5px}
+.dx-card ul{margin:6px 0 0;padding-right:18px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--coral)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{padding:12px;border-radius:8px;margin-top:12px;line-height:1.6}
+.fb.ok{background:var(--okbg);color:var(--ok);font-weight:600;direction:rtl;text-align:right}
+.fb.no{background:var(--badbg);color:var(--bad);direction:rtl;text-align:right}
+.exp{margin-top:8px;color:var(--ink);font-weight:400;font-size:15px}
+.note-box{margin-top:14px;padding:12px 14px;background:rgba(43,127,150,.12);border-right:4px solid var(--sea);border-radius:8px;font-size:15px;color:var(--ink)}
+.salawat{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-weight:600;color:var(--sea);font-size:15.5px}
+.brand-wm{text-align:center;color:var(--coral);opacity:.28;font-weight:600;font-size:12px;margin-top:14px;letter-spacing:1px;direction:ltr;user-select:none}
+.brand-top{text-align:center;color:var(--coral);font-weight:600;font-size:14px;margin:0 0 10px;letter-spacing:1px;direction:ltr}
+input[type=text],input[type=search],input[type=number],select{width:100%;font:inherit;padding:11px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);margin-top:8px}
+input:focus,select:focus{outline:none;border-color:var(--sea)}
+button.main{width:100%;font:600 16.5px 'IBM Plex Sans Arabic',sans-serif;background:linear-gradient(90deg,var(--coral),var(--sea));color:#fff;border:0;border-radius:10px;padding:13px;cursor:pointer;margin-top:10px;box-shadow:0 4px 12px rgba(43,127,150,.18)}
+button.cat{width:100%;font:600 15.5px 'IBM Plex Sans Arabic',sans-serif;background:var(--surface);color:var(--ink);border:2px solid var(--sea);border-radius:10px;padding:13px;cursor:pointer;margin-top:9px;direction:ltr;transition:.15s}
+button.cat:hover:not(:disabled){background:rgba(43,127,150,.1);border-color:var(--coral)}
+button.alt{width:100%;font:600 15.5px 'IBM Plex Sans Arabic',sans-serif;background:var(--surface);color:var(--sea-dark);border:2px solid var(--sea);border-radius:10px;padding:12px;cursor:pointer;margin-top:10px}
+button.alt:hover:not(:disabled){background:rgba(43,127,150,.08)}
+button.exit{width:100%;font:600 15px 'IBM Plex Sans Arabic',sans-serif;background:var(--surface);color:var(--bad);border:1.5px solid var(--bad);border-radius:10px;padding:11px;cursor:pointer;margin-top:14px}
+button.exit:hover{background:var(--badbg)}
+button:disabled{opacity:.5;cursor:default}
+#err{color:var(--bad);font-weight:600;text-align:center;margin-top:10px}
+
+#backToTop{
+  position:fixed;left:20px;bottom:22px;z-index:90;
+  background:linear-gradient(135deg,var(--sea),var(--coral));
+  color:#fff;border:0;border-radius:999px;
+  padding:10px 16px;font:600 13.5px/1 'IBM Plex Sans Arabic',sans-serif;
+  box-shadow:0 4px 14px rgba(27,46,56,.22);cursor:pointer;display:none;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <div class="nav-brand" onclick="renderHome()" role="button" tabindex="0">
+      <div class="nav-brand-logo">IIO_OI7</div>
+      <div class="nav-brand-text">
+        <strong>مِشْكَاة</strong>
+        <small>منصة تمريضية تعليمية</small>
+      </div>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <button type="button" class="nav-btn active" data-nav="home" onclick="renderHome()">الرئيسية</button>
+      <button type="button" class="nav-btn" data-nav="semesters" onclick="renderSemestersHub()">قسم الفصول الدراسية</button>
+      <button type="button" class="nav-btn" data-nav="references" onclick="renderReferences('iv')">قسم المراجع العلمية</button>
+      <button type="button" class="nav-btn" data-nav="notes" onclick="renderComingSoon('notes','قسم الشروحات والملخصات')">قسم الشروحات والملخصات</button>
+      <button type="button" class="nav-btn" data-nav="updates" onclick="renderComingSoon('updates','التحديثات')">التحديثات</button>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="icon-btn" id="themeToggle" type="button" title="الوضع الليلي / النهاري" aria-label="تبديل المظهر">🌙</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة">☰</button>
+    </div>
+  </div>
+
+  <div class="search-bar-wrap">
+    <input type="search" id="globalSearch" placeholder="عن ماذا تبحث ؟">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<button id="backToTop" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ للأعلى</button>
+
+<script>
+window.onerror=function(msg,src,line){
+  var m=document.getElementById('main');
+  if(m){
+    m.innerHTML='<section class="sub-page"><div class="alert-box alert-bad">خطأ في الصفحة (السطر '+line+'): '+msg+'</div><button class="alt" onclick="renderHome()">العودة للرئيسية</button></section>';
+  }
+};
+
+var $=function(id){return document.getElementById(id)},
+    studentKey='',studentName='',currentCourseId='',currentCourseLabel='',
+    currentCat='',currentCatLabel='',data,idx=0,sessionAnswers={},sending=false,
+    IS_MAINTENANCE=false;
+
+var GAS_WEB_APP_URL='https://script.google.com/macros/s/AKfycbxa9V-1lxB4HGbqrr37bVj6f9W4eeyDXHSvdT6h3Q2qTzrfVHAA97REnaGjec7Q_i5R9A/exec';
+
+/* مصفوفة الصور المتغيرة — اتركها فارغة لتبقى بيضاء فارغة، أو أضف روابط صورك مستقبلاً */
+var FEATURED_IMAGES = [];
+
+/* ====== نظام الإيقاف المؤقت عن بُعد (قفل كامل على الموقع) ====== */
+function showMaintenance(customMsg){
+  IS_MAINTENANCE = true;
+  var hdr = document.querySelector('header.site-header');
+  if (hdr) hdr.style.display = 'none';
+  var topBtn = $('backToTop');
+  if (topBtn) topBtn.style.display = 'none';
+
+  var m = $('main');
+  m.innerHTML = '';
+  var s = el('section', null, 'sub-page coming-soon-box');
+  s.appendChild(el('div', '🛠️', 'cs-icon'));
+  s.appendChild(el('h2', 'الموقع موقوف حالياً'));
+  s.appendChild(el('p', customMsg || 'الموقع موقوف حالياً، يرجى العودة في وقت آخر.'));
+  m.appendChild(s);
+}
+
+function checkMaintenanceStatus(showHomeIfOpen){
+  postGas_({ action: 'status' }, function(st){
+    if (st && st.status === 'OFF') {
+      showMaintenance(st.message);
+    } else {
+      var wasLocked = IS_MAINTENANCE;
+      IS_MAINTENANCE = false;
+      var hdr = document.querySelector('header.site-header');
+      if (hdr) hdr.style.display = '';
+      if (showHomeIfOpen || wasLocked) renderHome();
+    }
+  }, function(){
+    if (showHomeIfOpen && !IS_MAINTENANCE) renderHome();
+  });
+}
+
+/* ====== الوضع الليلي/النهاري + قائمة الهاتف + البحث السريع ====== */
+document.addEventListener('DOMContentLoaded',function(){
+  var toggle=$('menuToggle'),nav=$('navLinks'),themeBtn=$('themeToggle');
+  if(toggle&&nav){toggle.onclick=function(){nav.classList.toggle('open');};}
+  window.addEventListener('scroll',function(){
+    var btn=$('backToTop');
+    if(btn && !IS_MAINTENANCE)btn.style.display=(window.scrollY>260)?'inline-flex':'none';
+  });
+
+  if(localStorage.getItem('mishkat_theme')==='dark'){
+    document.body.classList.add('dark-mode');
+    if(themeBtn)themeBtn.textContent='☀️';
+  }
+  if(themeBtn){
+    themeBtn.onclick=function(){
+      var isDark=document.body.classList.toggle('dark-mode');
+      themeBtn.textContent=isDark?'☀️':'🌙';
+      localStorage.setItem('mishkat_theme',isDark?'dark':'light');
+    };
+  }
+
+  var gs=$('globalSearch'),sr=$('searchResults');
+  if(gs&&sr){
+    gs.oninput=function(){
+      if(IS_MAINTENANCE)return;
+      var q=(gs.value||'').trim().toLowerCase();
+      if(!q){sr.classList.remove('show');sr.innerHTML='';return;}
+      var items=[
+        {t:'الرئيسية',sub:'الصفحة الأولى',fn:function(){renderHome();}},
+        {t:'قسم الفصول الدراسية',sub:'الأسئلة والحالات',fn:function(){renderSemestersHub();}},
+        {t:'خانة الأسئلة (Questions)',sub:'Adult - I MCQ',fn:function(){renderCourses();}},
+        {t:'صفحة الحالات (Cases)',sub:'21 حالة سريرية',fn:function(){renderCaseStep1();}},
+        {t:'معدل التسريب الوريدي (IV Drip Rate)',sub:'حاسبة',fn:function(){renderReferences('iv');}},
+        {t:'حساب تخطيط القلب (ECG Heart Rate)',sub:'حاسبة',fn:function(){renderReferences('ecg');}},
+        {t:'تحويل الوحدات (Unit Conversions)',sub:'حاسبة',fn:function(){renderReferences('conv');}},
+        {t:'العلامات الحيوية (Vital Signs)',sub:'مرجع',fn:function(){renderReferences('vs');}},
+        {t:'قيم المختبر المرجعية (Lab Ranges)',sub:'مرجع',fn:function(){renderReferences('labs');}},
+        {t:'اختصارات الأدوية (Abbreviations)',sub:'مرجع',fn:function(){renderReferences('abbr');}},
+        {t:'قسم الشروحات والملخصات',sub:'قريباً',fn:function(){renderComingSoon('notes','قسم الشروحات والملخصات');}},
+        {t:'التحديثات',sub:'قريباً',fn:function(){renderComingSoon('updates','التحديثات');}}
+      ];
+      MEDICAL_CASES.forEach(function(c){
+        items.push({t:c.ar+' ('+c.en+')',sub:'حالة سريرية',fn:function(){renderCaseStep2(c);}});
+      });
+      var matches=items.filter(function(it){
+        return it.t.toLowerCase().indexOf(q)!==-1||it.sub.toLowerCase().indexOf(q)!==-1;
+      }).slice(0,8);
+      sr.innerHTML='';
+      if(!matches.length){
+        sr.appendChild(el('div','لا توجد نتائج مطابقة','search-res-item'));
+      }else{
+        matches.forEach(function(m){
+          var row=el('div',null,'search-res-item');
+          row.appendChild(el('span',m.t));
+          row.appendChild(el('small',m.sub));
+          row.onclick=function(){sr.classList.remove('show');gs.value='';m.fn();};
+          sr.appendChild(row);
+        });
+      }
+      sr.classList.add('show');
+    };
+    document.addEventListener('click',function(e){
+      if(!gs.contains(e.target)&&!sr.contains(e.target))sr.classList.remove('show');
+    });
+  }
+});
+
+function setActiveNav(key){
+  var nav=$('navLinks');if(nav)nav.classList.remove('open');
+  document.querySelectorAll('.nav-btn').forEach(function(b){
+    b.classList.toggle('active',b.getAttribute('data-nav')===key);
+  });
+}
+
+var COURSES=[
+  {
+    id:'adult1',label:'Adult - I',ready:true,
+    cats:[
+      {id:'resp',label:'Respiratory system'},
+      {id:'cv',label:'Cardiovascular system'},
+      {id:'gi',label:'Gastrointestinal & Hepatic system'},
+      {id:'gen',label:'General Review (Meds, Abbreviations & Calculations)'}
+    ]
+  },
+  {id:'adult2',label:'Adult - II',ready:false,note:'أسئلة مساق Adult - II لم تُضف بعد.',cats:[]}
+];
+
+var LAB_REFS={
+  wbc:{ref:'4.5–11.0 ×10^9/L',min:4.5,max:11.0,hi:'Leukocytosis',lo:'Leukopenia'},
+  rbc_m:{ref:'4.7–6.1 ×10^12/L',min:4.7,max:6.1,hi:'Erythrocytosis',lo:'Erythropenia'},
+  rbc_f:{ref:'4.2–5.4 ×10^12/L',min:4.2,max:5.4,hi:'Erythrocytosis',lo:'Erythropenia'},
+  plt:{ref:'150–400 ×10^9/L',min:150,max:400,hi:'Thrombocytosis',lo:'Thrombocytopenia'},
+  hb_m:{ref:'13–18 g/dL',min:13,max:18,hi:'High Hb',lo:'Anemia'},
+  hb_f:{ref:'12–16 g/dL',min:12,max:16,hi:'High Hb',lo:'Anemia'},
+  mcv:{ref:'80–94 fL',min:80,max:94,hi:'Macrocytic',lo:'Microcytic'},
+  hct_m:{ref:'41–50%',min:41,max:50,hi:'High Hct',lo:'Anemia'},
+  hct_f:{ref:'36–44%',min:36,max:44,hi:'High Hct',lo:'Anemia'},
+  urea:{ref:'6–24 mg/dL',min:6,max:24,hi:'High Urea',lo:'Low Urea'},
+  cr:{ref:'0.7–1.3 mg/dL',min:0.7,max:1.3,hi:'High Creatinine',lo:'Low Creatinine'},
+  na:{ref:'135–145 mEq/L',min:135,max:145,hi:'Hypernatremia',lo:'Hyponatremia'},
+  k:{ref:'3.5–5.3 mEq/L',min:3.5,max:5.3,hi:'Hyperkalemia',lo:'Hypokalemia'},
+  cl:{ref:'96–106 mEq/L',min:96,max:106,hi:'High Chloride',lo:'Low Chloride'},
+  ca:{ref:'8.5–10.2 mg/dL',min:8.5,max:10.2,hi:'Hypercalcemia',lo:'Hypocalcemia'},
+  glu:{ref:'60–110 mg/dL',min:60,max:110,hi:'Hyperglycemia',lo:'Hypoglycemia'},
+  alt:{ref:'7–55 U/L',min:7,max:55,hi:'High ALT',lo:'Low ALT'},
+  ast:{ref:'8–48 U/L',min:8,max:48,hi:'High AST',lo:'Low AST'},
+  alp:{ref:'40–129 U/L',min:40,max:129,hi:'High ALP',lo:'Low ALP'},
+  alb:{ref:'3.5–5.0 g/dL',min:3.5,max:5.0,hi:'Hyperalbuminemia',lo:'Hypoalbuminemia'},
+  tp:{ref:'6.3–7.9 g/dL',min:6.3,max:7.9,hi:'High Protein',lo:'Low Protein'},
+  bil_t:{ref:'0.1–1.2 mg/dL',min:0.1,max:1.2,hi:'Jaundice / High Bilirubin',lo:'Normal'},
+  chol:{ref:'125–200 mg/dL',min:125,max:200,hi:'Hypercholesterolemia',lo:'Hypocholesterolemia'},
+  hdl:{ref:'>60 mg/dL',min:60,max:999,hi:'Optimal',lo:'Low HDL'},
+  ldl:{ref:'<100 mg/dL',min:0,max:100,hi:'High LDL',lo:'Optimal'},
+  trig:{ref:'<150 mg/dL',min:0,max:150,hi:'High Triglycerides',lo:'Optimal'},
+  ptt:{ref:'25–35 sec',min:25,max:35,hi:'Prolonged coagulation',lo:'Shortened'},
+  pt:{ref:'12–15 sec',min:12,max:15,hi:'Prolonged coagulation',lo:'Shortened'},
+  inr:{ref:'0.9–1.1',min:0.9,max:1.1,hi:'Prolonged coagulation',lo:'Low INR'},
+  ph:{ref:'7.35–7.45',min:7.35,max:7.45,hi:'Alkalosis',lo:'Acidosis'},
+  po2:{ref:'80–100 mmHg',min:80,max:100,hi:'High O2',lo:'Hypoxemia'},
+  paco2:{ref:'35–45 mmHg',min:35,max:45,hi:'Hypocapnia',lo:'Hypercapnia'},
+  hco3:{ref:'22–27 mEq/L',min:22,max:27,hi:'Alkalosis',lo:'Acidosis'},
+  lipase:{ref:'0–160 U/L',min:0,max:160,hi:'Elevated Lipase',lo:'Normal'},
+  amylase:{ref:'30–110 U/L',min:30,max:110,hi:'Elevated Amylase',lo:'Low Amylase'}
+};
+
+var BP_AGE_TABLE=[
+  {min:0,max:1,label:'1–12 شهر (Infants)',minBp:'75/50',normBp:'90/60',maxBp:'110/75'},
+  {min:1,max:5,label:'1–5 سنوات (Toddler/Preschool)',minBp:'80/55',normBp:'95/65',maxBp:'110/79'},
+  {min:6,max:13,label:'6–13 سنة (School Age)',minBp:'90/60',normBp:'105/70',maxBp:'115/80'},
+  {min:14,max:19,label:'14–19 سنة (Adolescent)',minBp:'105/73',normBp:'117/77',maxBp:'120/81'},
+  {min:20,max:24,label:'20–24 سنة (Young Adult)',minBp:'108/75',normBp:'120/79',maxBp:'132/83'},
+  {min:25,max:29,label:'25–29 سنة',minBp:'109/76',normBp:'121/80',maxBp:'133/84'},
+  {min:30,max:34,label:'30–34 سنة',minBp:'110/77',normBp:'122/81',maxBp:'134/85'},
+  {min:35,max:39,label:'35–39 سنة',minBp:'111/78',normBp:'123/82',maxBp:'135/86'},
+  {min:40,max:44,label:'40–44 سنة',minBp:'112/79',normBp:'125/83',maxBp:'137/87'},
+  {min:45,max:49,label:'45–49 سنة',minBp:'115/80',normBp:'127/84',maxBp:'139/88'},
+  {min:50,max:54,label:'50–54 سنة',minBp:'116/81',normBp:'129/85',maxBp:'142/89'},
+  {min:55,max:59,label:'55–59 سنة',minBp:'118/82',normBp:'131/86',maxBp:'144/90'},
+  {min:60,max:120,label:'60–64+ سنة',minBp:'121/83',normBp:'134/87',maxBp:'147/91'}
+];
+
+function getBpRefByAge(age){
+  if(age===null||isNaN(age))return BP_AGE_TABLE[4];
+  for(var i=0;i<BP_AGE_TABLE.length;i++){
+    if(age>=BP_AGE_TABLE[i].min&&age<=BP_AGE_TABLE[i].max)return BP_AGE_TABLE[i];
+  }
+  return BP_AGE_TABLE[BP_AGE_TABLE.length-1];
+}
+
+function classifyBp(bpStr){
+  if(!bpStr)return {code:'',label:'—',cls:''};
+  var m=bpStr.match(/(\d{2,3})\s*\/\s*(\d{2,3})/);
+  if(!m)return {code:'',label:'—',cls:''};
+  var sys=Number(m[1]),dia=Number(m[2]);
+  if(sys>=180||dia>=120)return {code:'crisis',label:'Hypertensive Crisis — مرتفع جداً',cls:'hi'};
+  if(sys>=140||dia>=90)return {code:'stage2',label:'Stage 2 HTN — مرتفع',cls:'hi'};
+  if(((sys>=130&&sys<=139)||(dia>=80&&dia<=89))&&!(sys===120&&dia===80))return {code:'stage1',label:'Stage 1 HTN — مرتفع',cls:'hi'};
+  if(sys<90||dia<60)return {code:'low',label:'Hypotension — منخفض',cls:'lo'};
+  if(sys>=120&&sys<=129&&dia<80)return {code:'elevated',label:'Elevated — مرتفع حدودي',cls:'lo'};
+  if(sys===120&&dia===80)return {code:'normal',label:'Normal (Optimal/Standard) — طبيعي',cls:'ok'};
+  return {code:'normal',label:'Normal — طبيعي',cls:'ok'};
+}
+
+function interpretVital(type,val){
+  if(val===null||isNaN(val))return {label:'',cls:''};
+  if(type==='hr'){if(val>100)return {label:'Tachycardia — مرتفع',cls:'hi'};if(val<60)return {label:'Bradycardia — منخفض',cls:'lo'};return {label:'Normal — طبيعي',cls:'ok'};}
+  if(type==='rr'){if(val>20)return {label:'Tachypnea — مرتفع',cls:'hi'};if(val<12)return {label:'Bradypnea — منخفض',cls:'lo'};return {label:'Normal — طبيعي',cls:'ok'};}
+  if(type==='temp'){if(val>37.5)return {label:'Fever — مرتفع',cls:'hi'};if(val<36.5)return {label:'Hypothermia — منخفض',cls:'lo'};return {label:'Normal — طبيعي',cls:'ok'};}
+  if(type==='spo2'){if(val<95)return {label:'Hypoxemia — منخفض',cls:'lo'};return {label:'Normal — طبيعي',cls:'ok'};}
+  if(type==='pain'){if(val>=7)return {label:'Severe Pain — شديد',cls:'hi'};if(val>=4)return {label:'Moderate Pain — متوسط',cls:'lo'};if(val>=1)return {label:'Mild Pain — خفيف',cls:'ok'};return {label:'No Pain (0) — بدون ألم',cls:'ok'};}
+  return {label:'',cls:''};
+}
+
+var MEDICAL_CASES=[
+  {id:'htn',ar:'ارتفاع ضغط الدم',en:'Hypertension',labs:[{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'},{label:'الصوديوم (Sodium, Na+)',refKey:'na'},{label:'البوتاسيوم (Potassium, K+)',refKey:'k'},{label:'الكرياتينين (Creatinine)',refKey:'cr'},{label:'اليوريا (Urea / BUN)',refKey:'urea'},{label:'الكوليسترول الكلي (Total Cholesterol)',refKey:'chol'},{label:'البروتين الدهني عالي الكثافة (HDL)',refKey:'hdl'},{label:'البروتين الدهني منخفض الكثافة (LDL)',refKey:'ldl'},{label:'الدهون الثلاثية (Triglycerides)',refKey:'trig'},{label:'سكر الصيام (Fasting Glucose)',refKey:'glu'}],imaging:['تخطيط القلب (ECG - 12-lead)','إيكو القلب (Echocardiogram)','أشعة الصدر (Chest X-ray)'],physical:['قياس الضغط في الذراعين (BP in both arms)','النبض القمي (Apical pulse)','عدم انتظام النبض (Arrhythmia)','وذمة محيطية (Peripheral edema)','تغيرات قاع العين (Fundoscopic changes)','صوت القلب الثالث (S3 gallop)','صوت القلب الرابع (S4 gallop)','فرقعة رئوية (Lung crackles)'],symptoms:['صداع قفوي (Occipital headache)','دوخة أو دوار (Dizziness)','عدم وضوح الرؤية (Blurred vision)','طنين الأذن (Tinnitus)','خفقان (Palpitations)','ضيق نفس مع الجهد (Dyspnea on exertion)','رعاف (Epistaxis)','بدون أعراض (Asymptomatic)'],diagnoses:[{dx:'Risk for decreased cardiac tissue perfusion',rt:'elevated systemic arterial pressure and vascular workload',reason:'الأولوية لتقليل خطر نقص التروية القلبية والدماغية المرتبط بارتفاع الضغط.',goal:'المحافظة على ضغط دم آمن دون علامات نقص تروية.',outcome:'تحسن القراءات وثبات الوعي.',interventions:['مراقبة الضغط والنبض بانتظام','تقييم علامات نقص التروية','الالتزام بالعلاج وتقليل الصوديوم']},{dx:'Ineffective health self-management',rt:'complex medication regimen and lifestyle demands',reason:'تثقيف المريض ضروري لمنع الانتكاس.',goal:'تطبيق خطة المتابعة والالتزام الدوائي.',outcome:'معرفة المريض للتحذيرات ومواعيد القياس.',interventions:['تعليم قياس الضغط منزلياً','توضيح الآثار الجانبية للأدوية']}]},
+  {id:'angina',ar:'الذبحة الصدرية',en:'Angina',labs:[{label:'تروبونين (Troponin I/T)'},{label:'إنزيم القلب (CK-MB)'},{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'},{label:'البوتاسيوم (Potassium, K+)',refKey:'k'},{label:'الكوليسترول الكلي (Total Cholesterol)',refKey:'chol'},{label:'سكر الصيام (Fasting Glucose)',refKey:'glu'}],imaging:['تخطيط القلب (ECG - 12-lead)','اختبار الجهد (Stress test)','قسطرة الشرايين التاجية (Coronary Angiography)'],physical:['شحوب الجلد (Pallor)','تعرق بارد (Diaphoresis)','صوت القلب الثالث (S3)','صوت القلب الرابع (S4)','إعادة امتلاء الشعيرات (Capillary refill)','النبض الطرفي (Peripheral pulses)'],symptoms:['ألم أو ضغط صدري (Chest pain/pressure)','انتشار الألم للذراع/الفك (Radiating pain)','ضيق نفس مع الجهد (Dyspnea)','غثيان (Nausea)','إرهاق (Fatigue)','دوخة (Dizziness)'],diagnoses:[{dx:'Acute pain',rt:'myocardial ischemia from reduced coronary blood flow',reason:'إيقاف نقص التروية وتسكين الألم أولوية.',goal:'تخفيف الألم خلال دقائق.',outcome:'زوال أو انخفاض الألم.',interventions:['إراحة المريض فوراً','تخطيط القلب ومراقبة العلامات','إعطاء النترات والأكسجين حسب الأمر']}]},
+  {id:'mi',ar:'احتشاء عضلة القلب',en:'Myocardial Infarction',labs:[{label:'تروبونين (Troponin I/T)'},{label:'إنزيم القلب (CK-MB)'},{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'},{label:'زمن البروثرومبين (PT)',refKey:'pt'},{label:'النسبة المعيارية الدولية (INR)',refKey:'inr'},{label:'زمن الثرومبوبلاستين الجزئي (PTT)',refKey:'ptt'},{label:'الكرياتينين (Creatinine)',refKey:'cr'}],imaging:['تخطيط القلب (ECG - ST changes)','أشعة الصدر (Chest X-ray)'],physical:['تغير الوعي (Altered LOC)','برودة الجلد (Cool skin)','شحوب الجلد (Pallor)','تعرق بارد (Diaphoresis)','عدم انتظام النبض (Arrhythmias)','انتفاخ الوريد الوداجي (JVD)','فرقعة رئوية (Crackles)'],symptoms:['ألم صدري شديد >20 دقيقة','انتشار الألم للذراع/الفك/الظهر','تعرق غزير بارد','ضيق نفس حاد','غثيان وإقياء','قلق شديد'],diagnoses:[{dx:'Decreased cardiac output',rt:'altered myocardial contractility and rhythm disturbances',reason:'الحفاظ على التروية الحيوية أولوية قصوى.',goal:'استقرار النتاج القلبي.',outcome:'تحسن الضغط والوعي وإدرار البول.',interventions:['مراقبة ECG المستمرة','تقييم التروية الطرفية','تجهيز التدخل العلاجي']}]},
+  {id:'hf',ar:'فشل القلب',en:'Heart Failure',labs:[{label:'الببتيد المدر للصوديوم (BNP / NT-proBNP)'},{label:'الصوديوم (Sodium, Na+)',refKey:'na'},{label:'البوتاسيوم (Potassium, K+)',refKey:'k'},{label:'الكرياتينين (Creatinine)',refKey:'cr'},{label:'اليوريا (Urea)',refKey:'urea'},{label:'ألبومين الدم (Albumin)',refKey:'alb'},{label:'البروتين الكلي (Total Protein)',refKey:'tp'},{label:'الأكسجين الشرياني (PO2)',refKey:'po2'}],imaging:['إيكو القلب (Echocardiogram - EF%)','أشعة الصدر (Chest X-ray)'],physical:['انتفاخ الوريد الوداجي (JVD)','فرقعة رئوية ثنائية (Bilateral crackles)','وذمة انطباعية (Pitting edema)','صوت القلب الثالث (S3)','تضخم الكبد (Hepatomegaly)','استسقاء البطن (Ascites)'],symptoms:['ضيق نفس مع الجهد (DOE)','ضيق نفس عند الاستلقاء (Orthopnea)','استيقاظ ليلي لضيق النفس (PND)','سعال رغوي','وذمة القدمين','زيادة وزن سريعة'],diagnoses:[{dx:'Excess fluid volume',rt:'compromised regulatory mechanisms and reduced renal perfusion',reason:'الاحتقان هو المحرك المباشر للأعراض.',goal:'تقليل الاحتقان وتوازن السوائل.',outcome:'انخفاض الوزن وتراجع الوذمة.',interventions:['الوزن اليومي والمخرجات','تقييم الوذمة والرئة','تقييد السوائل والمدرات']}]},
+  {id:'pe_edema',ar:'وذمة الرئة',en:'Pulmonary Edema',labs:[{label:'حموضة الدم الشرياني (pH)',refKey:'ph'},{label:'الأكسجين الشرياني (PO2)',refKey:'po2'},{label:'ثاني أكسيد الكربون الشرياني (PaCO2)',refKey:'paco2'},{label:'البيكربونات (HCO3)',refKey:'hco3'},{label:'الببتيد المدر للصوديوم (BNP)'}],imaging:['أشعة الصدر (Chest X-ray)','تخطيط القلب (ECG)'],physical:['استخدام عضلات التنفس المساعدة (Accessory muscles)','فرقعة رئوية منتشرة (Diffuse crackles)','أزيز (Wheezes)','زرقة (Cyanosis)','تسارع القلب (Tachycardia)','تسارع التنفس (Tachypnea)','انتفاخ الوريد الوداجي (JVD)'],symptoms:['ضيق نفس حاد ومفاجئ','اختناق','سعال رغوي وردي','تعرق غزير','زرقة','قلق شديد'],diagnoses:[{dx:'Impaired gas exchange',rt:'alveolar-capillary membrane fluid accumulation',reason:'إعاقة تبادل الغازات تهدد الحياة فوراً.',goal:'تحسين الأكسجة.',outcome:'ارتفاع SpO2 وتحسن ABG.',interventions:['وضعية الجلوس','أكسجين عالي التدفق','الاستعداد للدعم التنفسي']}]},
+  {id:'dvt',ar:'تجلط الأوردة العميقة',en:'Deep Vein Thrombosis',labs:[{label:'دي دايمر (D-dimer)'},{label:'زمن البروثرومبين (PT)',refKey:'pt'},{label:'النسبة المعيارية الدولية (INR)',refKey:'inr'},{label:'زمن الثرومبوبلاستين الجزئي (PTT)',refKey:'ptt'},{label:'الصفائح الدموية (Platelets)',refKey:'plt'}],imaging:['دوبلر الأوردة (Venous Doppler Ultrasound)'],physical:['تورم أحادي في الساق (Unilateral leg swelling)','احمرار موضعي (Erythema)','سخونة موضعية (Local warmth)','إيلام عند اللمس (Tenderness)','النبض الطرفي (Peripheral pulses)'],symptoms:['تورم ساق واحدة','ألم أو شد في الربلة','احمرار','سخونة موضعية'],diagnoses:[{dx:'Ineffective peripheral tissue perfusion',rt:'venous obstruction and impaired return',reason:'منع تفاقم الجلطة والانصمام أولوية.',goal:'تحسين العود الوريدي.',outcome:'تراجع التورم والألم.',interventions:['عدم تدليك الطرف','قياس المحيط والنبض','مراقبة مضادات التخثر']}]},
+  {id:'bronchitis',ar:'التهاب الشعب الهوائية',en:'Bronchitis',labs:[{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'},{label:'مزرعة القشع (Sputum culture)'}],imaging:['أشعة الصدر (Chest X-ray)'],physical:['خرخشة (Rhonchi)','أزيز (Wheezing)','استخدام عضلات التنفس المساعدة (Accessory muscles)'],symptoms:['سعال ببلغم','أزيز','ضيق نفس مع الجهد','حمى خفيفة','قشعريرة'],diagnoses:[{dx:'Ineffective airway clearance',rt:'excessive mucus production and airway inflammation',reason:'تنظيف المجرى التنفسي أولوية.',goal:'إخراج الإفرازات.',outcome:'صفاء الأصوات التنفسية.',interventions:['الترطيب','السعال الفعال','الموسعات القصبية']}]},
+  {id:'emphysema',ar:'النفاخ الرئوي',en:'Emphysema',labs:[{label:'الأكسجين الشرياني (PO2)',refKey:'po2'},{label:'ثاني أكسيد الكربون الشرياني (PaCO2)',refKey:'paco2'},{label:'الهيموغلوبين (Hb)',refKey:'hb_m'}],imaging:['أشعة الصدر (Chest X-ray)','اختبار وظائف الرئة (Spirometry / PFTs)'],physical:['صدر برميلي (Barrel chest)','زفير مطول (Prolonged expiration)','تنفس الشفاه المزمومة (Pursed-lip breathing)','انخفاض أصوات التنفس (Diminished breath sounds)'],symptoms:['ضيق نفس مزمن','سعال جاف','نقص وزن','إرهاق'],diagnoses:[{dx:'Impaired gas exchange',rt:'alveolar destruction and air trapping',reason:'تحسين الأكسجة وتقليل احتباس الهواء.',goal:'استقرار SpO2.',outcome:'تراجع اللهاث.',interventions:['تنفس الشفاه المزمومة','أكسجين مضبوط']}]},
+  {id:'pneumonia',ar:'الالتهاب الرئوي',en:'Pneumonia',labs:[{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'},{label:'مزرعة القشع (Sputum culture)'},{label:'مزرعة الدم (Blood cultures)'},{label:'الأكسجين الشرياني (PO2)',refKey:'po2'}],imaging:['أشعة الصدر (Chest X-ray)'],physical:['فرقعة رئوية (Crackles)','أصوات تنفس قصبية (Bronchial breath sounds)','حمى (Fever)','قشعريرة (Chills)','تسارع القلب (Tachycardia)','تسارع التنفس (Tachypnea)'],symptoms:['حمى عالية','قشعريرة','سعال ببلغم','ألم صدري جنبي','ضيق نفس','ارتباك'],diagnoses:[{dx:'Ineffective airway clearance',rt:'tracheobronchial secretions and infection',reason:'إزالة الإفرازات وعلاج العدوى.',goal:'تحسن التنفس.',outcome:'تحسن SpO2 والأصوات.',interventions:['الترطيب','المضادات الحيوية','مراقبة الحرارة']}]},
+  {id:'tb',ar:'السل',en:'Tuberculosis',labs:[{label:'مسحة القشع (AFB smear)'},{label:'مزرعة السل (MTB culture)'},{label:'ALT',refKey:'alt'},{label:'AST',refKey:'ast'}],imaging:['أشعة الصدر (Chest X-ray)'],physical:['نقص الوزن (Weight loss)','فرقعة قمة الرئة (Apical crackles)','تضخم العقد اللمفاوية (Lymphadenopathy)','حمى (Fever)'],symptoms:['سعال > 3 أسابيع','نفث الدم (Hemoptysis)','تعرق ليلي','نقص وزن','فقدان شهية'],diagnoses:[{dx:'Risk for infection',rt:'Mycobacterium tuberculosis transmission and inadequate isolation',reason:'منع انتقال العدوى أولوية.',goal:'تطبيق العزل والالتزام.',outcome:'عدم انتقال العدوى.',interventions:['عزل تنفسي وN95','تثقيف المريض']}]},
+  {id:'asthma',ar:'الربو',en:'Asthma',labs:[{label:'قياس الجريان الزفيري (PEF)'},{label:'الأكسجين الشرياني (PO2)',refKey:'po2'},{label:'ثاني أكسيد الكربون الشرياني (PaCO2)',refKey:'paco2'}],imaging:['أشعة الصدر (Chest X-ray)'],physical:['أزيز (Wheezing)','انقباض الأضلاع (Retractions)','تسارع التنفس (Tachypnea)','تسارع القلب (Tachycardia)'],symptoms:['أزيز صدري','ضيق نفس مفاجئ','سعال ليلي','ضيق الصدر'],diagnoses:[{dx:'Ineffective breathing pattern',rt:'bronchospasm and airway edema',reason:'توسيع القصبات يعيد التهوية.',goal:'تحسن التنفس والأزيز.',outcome:'ارتفاع PEF.',interventions:['الموسعات الإسعافية','مراقبة SpO2']}]},
+  {id:'copd',ar:'مرض الانسداد الرئوي المزمن',en:'Chronic Obstructive Pulmonary Disease',labs:[{label:'حموضة الدم الشرياني (pH)',refKey:'ph'},{label:'PaCO2',refKey:'paco2'},{label:'HCO3',refKey:'hco3'},{label:'الهيموغلوبين (Hb)',refKey:'hb_m'}],imaging:['أشعة الصدر (Chest X-ray)','Spirometry'],physical:['صدر برميلي (Barrel chest)','أزيز (Wheezes)','زفير مطول (Prolonged expiration)','وذمة محيطية (Peripheral edema)'],symptoms:['ضيق نفس مزمن','سعال مزمن','أزيز','إرهاق'],diagnoses:[{dx:'Ineffective airway clearance',rt:'chronic bronchoconstriction and mucus hypersecretion',reason:'تخفيف الانسداد والإفرازات.',goal:'تحسن التنفس.',outcome:'تراجع ضيق النفس.',interventions:['أكسجين بحذر','تقنيات التنفس']}]},
+  {id:'anemia',ar:'فقر الدم',en:'Anemia',labs:[{label:'الهيموغلوبين (Hemoglobin, Hb)',refKey:'hb_m'},{label:'الهيماتوكريت (Hematocrit, Hct)',refKey:'hct_m'},{label:'كريات الدم الحمراء (RBC)',refKey:'rbc_m'},{label:'متوسط حجم الكرية (MCV)',refKey:'mcv'},{label:'الصفائح الدموية (Platelets)',refKey:'plt'}],imaging:['لا يوجد تصوير إلزامي (Optional CXR)'],physical:['شحوب الملتحمة (Conjunctival pallor)','شحوب الأظافر (Nail bed pallor)','تسارع القلب (Tachycardia)','هبوط ضغط انتصابي (Orthostatic hypotension)'],symptoms:['إرهاق شديد','دوخة','ضيق نفس مع الجهد','خفقان','برودة الأطراف'],diagnoses:[{dx:'Fatigue',rt:'decreased oxygen-carrying capacity of blood',reason:'نقص Hb يسبب الإرهاق المباشر.',goal:'تحسن الطاقة.',outcome:'تحمل أفضل للأنشطة.',interventions:['جدولة الراحة','مراقبة Hb']}]},
+  {id:'appendicitis',ar:'التهاب الزائدة الدودية',en:'Appendicitis',labs:[{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'},{label:'تحليل البول (Urinalysis)'}],imaging:['سونار البطن (Abdominal Ultrasound)','أشعة مقطعية للبطن (Abdominal CT)'],physical:['إيلام نقطة ماكبيرني (McBurney tenderness)','إيلام ارتدادي (Rebound tenderness)','علامة روفسينغ (Rovsing sign)','تيبس عضلي (Guarding)','حمى (Fever)'],symptoms:['ألم ينتقل للربع السفلي الأيمن (RLQ)','فقدان الشهية','غثيان','إقياء','حمى خفيفة'],diagnoses:[{dx:'Acute pain',rt:'inflammation and distension of the appendix',reason:'تقييم الألم ومنع الانفجار.',goal:'تخفيف الألم ومراقبة البطن.',outcome:'عدم ظهور علامات الصفاق.',interventions:['الصيام (NPO)','مراقبة العلامات']}]},
+  {id:'pancreatitis',ar:'التهاب البنكرياس',en:'Pancreatitis',labs:[{label:'إنزيم الليبيز (Serum Lipase)',refKey:'lipase'},{label:'إنزيم الأميليز (Serum Amylase)',refKey:'amylase'},{label:'الكالسيوم (Calcium, Ca)',refKey:'ca'},{label:'سكر الدم (Glucose)',refKey:'glu'},{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'}],imaging:['أشعة مقطعية للبطن (Abdominal CT)','سونار البطن (Abdominal US)'],physical:['إيلام شرسوفي (Epigastric tenderness)','انتفاخ البطن (Abdominal distension)','علامة كولين (Cullen sign)','علامة غراي تيرنر (Grey Turner sign)','تسارع القلب (Tachycardia)'],symptoms:['ألم شرسوفي يمتد للظهر','غثيان وإقياء متكرر','انتفاخ بطني','جفاف'],diagnoses:[{dx:'Acute pain',rt:'autodigestion and inflammation of pancreatic tissue',reason:'السيطرة على الألم وتقليل التحفيز.',goal:'تراجع الألم.',outcome:'استقرار العلامات.',interventions:['راحة الجهاز الهضمي','مراقبة السوائل']}]},
+  {id:'jaundice',ar:'اليرقان الانسدادي',en:'Obstructive Jaundice',labs:[{label:'البيليروبين الكلي (Total Bilirubin)',refKey:'bil_t'},{label:'الفوسفاتاز القلوي (ALP)',refKey:'alp'},{label:'ALT',refKey:'alt'},{label:'AST',refKey:'ast'},{label:'INR',refKey:'inr'}],imaging:['سونار البطن (Abdominal Ultrasound)','MRCP / ERCP'],physical:['يرقان الصلبة (Scleral icterus)','اصفرار الجلد (Skin jaundice)','آثار حكة (Excoriation)','تضخم الكبد (Hepatomegaly)'],symptoms:['يرقان','بول داكن','براز فاتح','حكة جلدية'],diagnoses:[{dx:'Risk for bleeding',rt:'impaired vitamin K absorption and clotting factor synthesis',reason:'نقص فيتامين K يرفع خطر النزف.',goal:'منع النزف.',outcome:'استقرار INR.',interventions:['مراقبة مواقع الحقن','تقييم الجلد']}]},
+  {id:'hernia',ar:'الفتق',en:'Hernia',labs:[{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'},{label:'الصوديوم (Na+)',refKey:'na'}],imaging:['سونار الفتق (Inguinal/Abdominal US)','أشعة البطن (Abdominal X-ray / CT)'],physical:['بروز ظاهر (Visible bulge)','احمرار موضعي (Erythema)','سخونة موضعية (Warmth)','انتفاخ البطن (Distension)'],symptoms:['بروز مع السعال أو الوقوف','ألم موضعي','إقياء','عدم خروج غازات'],diagnoses:[{dx:'Acute pain',rt:'tissue protrusion and mechanical tension',reason:'مراقبة الاختناق أو الانحباس.',goal:'الراحة وتقليل الضغط.',outcome:'سلامة البروز.',interventions:['دعم البطن','مراقبة الاحمرار']}]},
+  {id:'stones',ar:'حصوات المرارة',en:'Gallstones',labs:[{label:'ALT',refKey:'alt'},{label:'AST',refKey:'ast'},{label:'ALP',refKey:'alp'},{label:'Total Bilirubin',refKey:'bil_t'}],imaging:['سونار البطن (Abdominal Ultrasound)','MRCP'],physical:['إيلام الربع العلوي الأيمن (RUQ tenderness)','علامة ميرفي (Murphy sign)','يرقان (Jaundice)'],symptoms:['مغص مراري بعد وجبة دسمة','انتشار للكتف الأيمن','غثيان','إقياء'],diagnoses:[{dx:'Acute pain',rt:'biliary duct obstruction by calculi',reason:'تخفيف المغص ومنع المضاعفات.',goal:'زوال الألم.',outcome:'راحة المريض.',interventions:['تقييم الألم','حمية قليلة الدهون']}]},
+  {id:'cholecystitis',ar:'التهاب المرارة',en:'Cholecystitis',labs:[{label:'كريات الدم البيضاء (WBC)',refKey:'wbc'},{label:'ALT',refKey:'alt'},{label:'AST',refKey:'ast'},{label:'ALP',refKey:'alp'},{label:'البيليروبين الكلي (Total Bilirubin)',refKey:'bil_t'},{label:'إنزيم الأميليز (Amylase)',refKey:'amylase'},{label:'إنزيم الليبيز (Lipase)',refKey:'lipase'}],imaging:['سونار البطن (Abdominal Ultrasound)','مسح القنوات الصفراوية (HIDA Scan)','أشعة مقطعية للبطن (CT Abdomen)'],physical:['علامة ميرفي الإيجابية (Positive Murphy sign)','إيلام الربع العلوي الأيمن (RUQ tenderness)','تيبس عضلي (Guarding)','إيلام ارتدادي (Rebound tenderness)','حمى (Fever)','تسارع القلب (Tachycardia)','يرقان الصلبة (Scleral icterus)','كتلة مرارية محسوسة (Palpable gallbladder mass)'],symptoms:['ألم حاد ومستمر في RUQ','انتشار للكتف الأيمن','حمى','قشعريرة','غثيان','إقياء متكرر','فقدان شهية','يرقان'],diagnoses:[{dx:'Acute pain',rt:'acute gallbladder wall inflammation and biliary distension',reason:'السيطرة على الألم والالتهاب ومنع الانثقاب.',goal:'تخفيف الألم وخفض الالتهاب.',outcome:'انخفاض الألم واستقرار العلامات.',interventions:['الصيام (NPO)','تقييم ميرفي والألم','السوائل والمسكنات والمضادات']},{dx:'Risk for infection',rt:'biliary stasis and acute bacterial invasion',reason:'منع تطور الالتهاب إلى إنتان.',goal:'السيطرة على العدوى.',outcome:'عودة الحرارة وWBC للطبيعي.',interventions:['مراقبة الحرارة وWBC','مضادات وريدية','مراقبة علامات الانثقاب']}]},
+  {id:'hep_viral',ar:'التهاب الكبد الفيروسي',en:'Viral Hepatitis',labs:[{label:'ALT',refKey:'alt'},{label:'AST',refKey:'ast'},{label:'ALP',refKey:'alp'},{label:'Total Bilirubin',refKey:'bil_t'},{label:'Albumin',refKey:'alb'},{label:'Total Protein',refKey:'tp'},{label:'INR',refKey:'inr'}],imaging:['سونار الكبد (Liver Ultrasound)'],physical:['يرقان (Jaundice)','تضخم الكبد (Hepatomegaly)','إيلام RUQ (RUQ tenderness)'],symptoms:['إرهاق شديد','يرقان','فقدان شهية','غثيان','بول داكن'],diagnoses:[{dx:'Fatigue',rt:'hepatic inflammation and altered metabolic energy',reason:'دعم الطاقة وتقليل العبء الكبدي.',goal:'تحسن النشاط.',outcome:'قدرة أفضل على الراحة.',interventions:['تنظيم الراحة','تجنب الأدوية السامة للكبد']}]},
+  {id:'cirrhosis',ar:'تشمع الكبد',en:'Liver Cirrhosis',labs:[{label:'Albumin',refKey:'alb'},{label:'Total Protein',refKey:'tp'},{label:'INR',refKey:'inr'},{label:'Platelets',refKey:'plt'},{label:'Na+',refKey:'na'},{label:'K+',refKey:'k'},{label:'Creatinine',refKey:'cr'}],imaging:['سونار البطن (Abdominal Ultrasound)'],physical:['استسقاء (Ascites)','وذمة انطباعية (Pitting edema)','أورام عنكبوتية (Spider angiomas)','احمرار راحة اليد (Palmar erythema)','رعشة الكبد (Asterixis)','يرقان (Jaundice)'],symptoms:['انتفاخ البطن','تورم الساقين','يرقان','حكة','كدمات','اعتلال دماغي'],diagnoses:[{dx:'Excess fluid volume',rt:'portal hypertension and hypoalbuminemia',reason:'تراكم السوائل والضغط البابي أولوية.',goal:'توازن السوائل والوزن.',outcome:'ثبات أو نقصان مدروس.',interventions:['محيط البطن والوزن','مراقبة Na+ والوعي']}]}
+];
+
+function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+
+function postGas_(payload,ok,fail){
+  fetch(GAS_WEB_APP_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)
+  })
+  .then(function(res){return res.text();})
+  .then(function(txt){
+    var json;
+    try{json=JSON.parse(txt);}catch(e){throw new Error('استجابة غير صالحة من السيرفر');}
+    if(!json||json.ok!==true)throw new Error((json&&json.error)||'فشل الاتصال بالسيرفر');
+    if(ok)ok(json.data);
+  })
+  .catch(function(err){
+    if(fail)fail(err||new Error('تعذر الاتصال بالسيرفر'));
+  });
+}
+
+function call(ok,fail){
+  return {
+    start:function(name,cat){postGas_({action:'start',name:name,cat:cat},ok,fail);},
+    submit:function(key,cat,answers,isEarly){postGas_({action:'submit',key:key,cat:cat,answers:answers,isEarly:isEarly},ok,fail);}
+  };
+}
+
+/* ====== الرئيسية: Split Hero + بطاقات أفقية + مربع الصورة البيضاء الفارغة ====== */
+function renderHome(){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('home');
+  var m=$('main');m.innerHTML='';
+
+  var hero=el('div',null,'hero-split');
+  var textCol=el('div');
+  textCol.appendChild(el('div','منصة تعليمية لطلبة التمريض','hero-kicker'));
+  textCol.appendChild(el('h1','مِشْكَاة','hero-title'));
+  textCol.appendChild(el('div','مَثَلُ نُورِهِ كَمِشْكَاةٍ فِيهَا مِصْبَاحٌ','hero-ayah'));
+  textCol.appendChild(el('p','مساحةٌ صُنعت لتبني علمًا نافعًا، وأثرًا يبقى، علمٌ يُشارك، وتجربةٌ تُنقل، لتكون الفائدة أعمّ والخطوات للأمام أوثق.','hero-desc'));
+  var acts=el('div',null,'hero-actions');
+  var b1=el('button','قسم الفصول الدراسية ←','btn-pill-main');b1.onclick=function(){renderSemestersHub();};
+  var b2=el('button','قسم المراجع العلمية','btn-pill-alt');b2.onclick=function(){renderReferences('iv');};
+  acts.appendChild(b1);acts.appendChild(b2);textCol.appendChild(acts);
+  hero.appendChild(textCol);
+
+  var visCol=el('div',null,'hero-visual');
+  visCol.innerHTML=
+    '<svg class="mishkat-emblem" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+    '<defs>'+
+    '<linearGradient id="mg1" x1="20" y1="20" x2="180" y2="180" gradientUnits="userSpaceOnUse">'+
+    '<stop offset="0%" stop-color="#2b7f96"/><stop offset="100%" stop-color="#d96c7c"/>'+
+    '</linearGradient>'+
+    '<linearGradient id="mg2" x1="100" y1="30" x2="100" y2="140" gradientUnits="userSpaceOnUse">'+
+    '<stop offset="0%" stop-color="#ffe5a3"/><stop offset="100%" stop-color="#e87a86"/>'+
+    '</linearGradient>'+
+    '</defs>'+
+    '<circle cx="100" cy="100" r="88" fill="rgba(255,255,255,0.75)" stroke="url(#mg1)" stroke-width="5"/>'+
+    '<path d="M58 148V96C58 68 77 48 100 36C123 48 142 68 142 96V148H58Z" fill="url(#mg1)" opacity="0.14" stroke="url(#mg1)" stroke-width="4" stroke-linejoin="round"/>'+
+    '<path d="M100 62C112 78 118 90 118 101C118 112 110 120 100 120C90 120 82 112 82 101C82 90 88 78 100 62Z" fill="url(#mg2)"/>'+
+    '<circle cx="100" cy="102" r="7" fill="#ffffff" opacity="0.88"/>'+
+    '<rect x="68" y="132" width="64" height="7" rx="3.5" fill="url(#mg1)"/>'+
+    '</svg>'+
+    '<p class="hero-visual-name">مِشْكَاة</p>'+
+    '<p class="hero-visual-author">ℍ𝕒𝕞𝕫𝕒𝕙 𝔸𝕝-𝕟𝕒𝕤𝕤𝕒𝕟</p>';
+  hero.appendChild(visCol);
+  m.appendChild(hero);
+
+  var strip=el('div',null,'compact-sections');
+  [
+    {icon:'📚',title:'الفصول الدراسية',sub:'اختبارات وحالات سريرية',fn:function(){renderSemestersHub();}},
+    {icon:'🧮',title:'المراجع العلمية',sub:'حاسبات وقيم مرجعية',fn:function(){renderReferences('iv');}},
+    {icon:'📝',title:'الشروحات والملخصات',sub:'قريباً ..',fn:function(){renderComingSoon('notes','قسم الشروحات والملخصات');}},
+    {icon:'🔔',title:'التحديثات',sub:'قريباً ..',fn:function(){renderComingSoon('updates','التحديثات');}}
+  ].forEach(function(item){
+    var card=el('div',null,'compact-card');
+    card.appendChild(el('div',item.icon,'compact-icon'));
+    var txt=el('div');
+    txt.appendChild(el('h3',item.title));
+    txt.appendChild(el('p',item.sub));
+    card.appendChild(txt);
+    card.onclick=item.fn;
+    strip.appendChild(card);
+  });
+  m.appendChild(strip);
+
+  var frame=el('div',null,'spotlight-frame');
+  if(FEATURED_IMAGES.length>0){
+    var chosen=FEATURED_IMAGES[Math.floor(Math.random()*FEATURED_IMAGES.length)];
+    var im=document.createElement('img');
+    im.src=chosen;im.alt='مِشْكَاة';frame.appendChild(im);
+  }else{
+    frame.appendChild(el('div',null,'spotlight-blank'));
+  }
+  m.appendChild(frame);
+
+  var footer=el('footer',null,'site-footer');
+  footer.appendChild(el('h4','مِشْكَاة — منصة تمريضية تعليمية'));
+  footer.appendChild(el('p','محتوى تعليمي وتدريبي مبسّط لطلبة التمريض، لا يُغني عن المراجع المعتمدة أو الإشراف السريري المباشر.'));
+  footer.appendChild(el('div','made by IIO_OI7','brand-home'));
+  m.appendChild(footer);
+
+  window.scrollTo(0,0);
+}
+
+/* ====== قسم الفصول الدراسية ====== */
+function renderSemestersHub(){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('semesters');
+  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+  s.appendChild(el('h2','قسم الفصول الدراسية','section-heading'));
+  s.appendChild(el('p','حيّاكم الله جميعاً، كل سؤال وحالة هنا فرصة لمراجعة معلومة مهمة والاستعداد بشكل أكبر للامتحان.','intro'));
+  s.appendChild(el('p','يمكنك اختيار خانة الأسئلة (Questions) لاختبارات الاختيار من متعدد مع تصحيح فوري وحفظ النتيجة، أو الدخول إلى صفحة الحالات السريرية (Cases).','desc'));
+
+  var grid=el('div',null,'home-grid');
+  var qCard=el('div',null,'hub-card');
+  qCard.appendChild(el('h3','خانة الأسئلة (Questions)'));
+  qCard.appendChild(el('p','اختبارات MCQ حسب المساق والموضوع مع تصحيح فوري وتفسير للإجابات.'));
+  qCard.appendChild(el('span','Adult - I جاهز','status-pill ready'));
+  qCard.onclick=function(){renderCourses();};
+  grid.appendChild(qCard);
+
+  var cCard=el('div',null,'hub-card');
+  cCard.appendChild(el('h3','صفحة الحالات (Cases)'));
+  cCard.appendChild(el('p','Adult - I — تشخيصات ناندا والتدخلات حسب المعطيات السريرية (21 حالة).'));
+  cCard.appendChild(el('span','غير جاهز حالياً — قيد التعديل','status-pill'));
+  cCard.onclick=function(){renderCaseStep1();};
+  grid.appendChild(cCard);
+
+  s.appendChild(grid);
+  var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome();};s.appendChild(homeBtn);
+  s.appendChild(el('div','made by IIO_OI7','brand-home'));
+  m.appendChild(s);
+  window.scrollTo(0,0);
+}
+
+/* ====== قريباً ====== */
+function renderComingSoon(navKey,titleText){
+  if(IS_MAINTENANCE)return;
+  setActiveNav(navKey);
+  var m=$('main');m.innerHTML='';
+  var s=el('section',null,'sub-page coming-soon-box');
+  s.appendChild(el('div','⏳','cs-icon'));
+  s.appendChild(el('h2',titleText));
+  s.appendChild(el('p','( قريباً .. ) — نعمل على تجهيز هذا القسم ليُضاف قريباً بإذن الله.'));
+  var back=el('button','العودة للصفحة الرئيسية','btn-pill-alt');
+  back.onclick=function(){renderHome();};
+  s.appendChild(back);
+  m.appendChild(s);
+  window.scrollTo(0,0);
+}
+
+/* ====== قسم المراجع العلمية ====== */
+function renderReferences(tab){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('references');
+  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+  s.appendChild(el('h2','قسم المراجع العلمية','section-heading'));
+  s.appendChild(el('p','حاسبات تمريضية تفاعلية ومراجع سريعة للمراجعة السريرية قبل الامتحان أو التدريب.','section-sub'));
+
+  var tabs=el('div',null,'ref-tabs');
+  [
+    {id:'iv',label:'معدل التسريب الوريدي (IV)'},
+    {id:'ecg',label:'حساب ECG'},
+    {id:'conv',label:'تحويل الوحدات'},
+    {id:'vs',label:'العلامات الحيوية'},
+    {id:'labs',label:'قيم المختبر'},
+    {id:'abbr',label:'اختصارات الأدوية'}
+  ].forEach(function(d){
+    var b=el('button',d.label,'ref-tab'+(tab===d.id?' active':''));
+    b.type='button';b.onclick=function(){renderReferences(d.id);};
+    tabs.appendChild(b);
+  });
+  s.appendChild(tabs);
+
+  var body=el('div');
+  if(tab==='iv'){
+    var c=el('div',null,'calc-card');
+    c.appendChild(el('h3','حاسبة معدل التسريب الوريدي (IV Drip Rate)'));
+    c.appendChild(el('p','احسب معدل التسريب بوحدة مل/ساعة (mL/hr) وبوحدة قطرة/دقيقة (gtt/min).','desc'));
+    var g=el('div',null,'calc-grid');
+    g.innerHTML=
+      '<div class="calc-field"><label>الحجم الكلي (Volume in mL)</label><input type="number" id="iv_vol" placeholder="مثال: 1000"></div>'+
+      '<div class="calc-field"><label>الزمن بالساعات (Time in Hours)</label><input type="number" id="iv_hrs" step="0.1" placeholder="مثال: 8"></div>'+
+      '<div class="calc-field"><label>معامل التنقيط (Drop Factor - gtt/mL)</label><select id="iv_df"><option value="10">10 gtt/mL (Macrodrip)</option><option value="15">15 gtt/mL (Macrodrip)</option><option value="20" selected>20 gtt/mL (Macrodrip)</option><option value="60">60 gtt/mL (Microdrip)</option></select></div>';
+    c.appendChild(g);
+    var res=el('div','أدخل الحجم والزمن لحساب المعدل.','calc-result');res.id='iv_res';
+    c.appendChild(res);body.appendChild(c);
+    setTimeout(function(){
+      function calcIV(){
+        var v=parseFloat($('iv_vol').value),h=parseFloat($('iv_hrs').value),df=parseFloat($('iv_df').value);
+        if(!v||!h||h<=0){$('iv_res').textContent='أدخل الحجم والزمن بشكل صحيح لحساب المعدل.';return;}
+        var mlHr=v/h,gttMin=(v*df)/(h*60);
+        $('iv_res').innerHTML='معدل المضخة (Pump Rate): <strong>'+mlHr.toFixed(1)+' mL/hr</strong><br>معدل التنقيط اليدوي (Drip Rate): <strong>'+Math.round(gttMin)+' gtt/min</strong> ('+gttMin.toFixed(1)+' /min)';
+      }
+      if($('iv_vol')){$('iv_vol').oninput=calcIV;$('iv_hrs').oninput=calcIV;$('iv_df').onchange=calcIV;}
+    },0);
+  }else if(tab==='ecg'){
+    var c=el('div',null,'calc-card');
+    c.appendChild(el('h3','حاسبة معدل ضربات القلب من تخطيط القلب (ECG Heart Rate)'));
+    c.appendChild(el('p','تعتمد على سرعة الورق القياسية 25 mm/sec.','desc'));
+    var g=el('div',null,'calc-grid');
+    g.innerHTML=
+      '<div class="calc-field"><label>عدد المربعات الكبيرة بين R–R (للإيقاع المنتظم)</label><input type="number" id="ecg_lg" step="0.1" placeholder="مثال: 4"></div>'+
+      '<div class="calc-field"><label>عدد المربعات الصغيرة بين R–R (للإيقاع المنتظم)</label><input type="number" id="ecg_sm" placeholder="مثال: 20"></div>'+
+      '<div class="calc-field"><label>عدد موجات R خلال 6 ثوانٍ (30 مربع كبير)</label><input type="number" id="ecg_6s" placeholder="مثال: 8"></div>';
+    c.appendChild(g);
+    var res=el('div','أدخل قيمة واحدة في أي خانة للحصول على الناتج الفوري.','calc-result');res.id='ecg_res';
+    c.appendChild(res);body.appendChild(c);
+    setTimeout(function(){
+      function calcECG(){
+        var lg=parseFloat($('ecg_lg').value),sm=parseFloat($('ecg_sm').value),s6=parseFloat($('ecg_6s').value),out=[];
+        if(lg>0)out.push('قاعدة 300 (المربعات الكبيرة): <strong>'+Math.round(300/lg)+' bpm</strong>');
+        if(sm>0)out.push('قاعدة 1500 (المربعات الصغيرة): <strong>'+Math.round(1500/sm)+' bpm</strong>');
+        if(s6>0)out.push('قاعدة 6 ثوانٍ (×10): <strong>'+Math.round(s6*10)+' bpm</strong>');
+        $('ecg_res').innerHTML=out.length?out.join('<br>'):'أدخل قيمة واحدة في أي خانة للحصول على الناتج الفوري.';
+      }
+      if($('ecg_lg')){$('ecg_lg').oninput=calcECG;$('ecg_sm').oninput=calcECG;$('ecg_6s').oninput=calcECG;}
+    },0);
+  }else if(tab==='conv'){
+    var c=el('div',null,'calc-card');
+    c.appendChild(el('h3','محوّل الوحدات الطبية (Unit Conversions)'));
+    var g=el('div',null,'calc-grid');
+    g.innerHTML=
+      '<div class="calc-field"><label>القيمة</label><input type="number" id="cv_val" step="any" placeholder="مثال: 1"></div>'+
+      '<div class="calc-field"><label>نوع التحويل</label><select id="cv_type">'+
+      '<option value="g_mg">جرام (g) ← مليجرام (mg)</option><option value="mg_g">مليجرام (mg) ← جرام (g)</option>'+
+      '<option value="mg_mcg">مليجرام (mg) ← ميكروجرام (mcg)</option><option value="mcg_mg">ميكروجرام (mcg) ← مليجرام (mg)</option>'+
+      '<option value="l_ml">لتر (L) ← مليلتر (mL)</option><option value="ml_l">مليلتر (mL) ← لتر (L)</option>'+
+      '<option value="lb_kg">باوند (lb) ← كيلوجرام (kg)</option><option value="kg_lb">كيلوجرام (kg) ← باوند (lb)</option>'+
+      '<option value="c_f">مئوي (°C) ← فهرنهايت (°F)</option><option value="f_c">فهرنهايت (°F) ← مئوي (°C)</option></select></div>';
+    c.appendChild(g);
+    var res=el('div','أدخل القيمة واختر نوع التحويل.','calc-result');res.id='cv_res';
+    c.appendChild(res);body.appendChild(c);
+    setTimeout(function(){
+      function doConv(){
+        var v=parseFloat($('cv_val').value),t=$('cv_type').value;
+        if(isNaN(v)){$('cv_res').textContent='أدخل القيمة واختر نوع التحويل.';return;}
+        var txt='';
+        if(t==='g_mg')txt=v+' g = '+(v*1000)+' mg';else if(t==='mg_g')txt=v+' mg = '+(v/1000)+' g';
+        else if(t==='mg_mcg')txt=v+' mg = '+(v*1000)+' mcg';else if(t==='mcg_mg')txt=v+' mcg = '+(v/1000)+' mg';
+        else if(t==='l_ml')txt=v+' L = '+(v*1000)+' mL';else if(t==='ml_l')txt=v+' mL = '+(v/1000)+' L';
+        else if(t==='lb_kg')txt=v+' lb = '+(v/2.20462).toFixed(2)+' kg';else if(t==='kg_lb')txt=v+' kg = '+(v*2.20462).toFixed(2)+' lb';
+        else if(t==='c_f')txt=v+' °C = '+((v*9/5)+32).toFixed(1)+' °F';else if(t==='f_c')txt=v+' °F = '+((v-32)*5/9).toFixed(1)+' °C';
+        $('cv_res').innerHTML='النتيجة: <strong dir="ltr">'+txt+'</strong>';
+      }
+      if($('cv_val')){$('cv_val').oninput=doConv;$('cv_type').onchange=doConv;}
+    },0);
+  }else if(tab==='vs'){
+    var list=el('div',null,'ref-item-list');
+    [['Heart Rate (HR)','60–100 /min'],['Respiratory Rate (RR)','12–20 /min'],['Temperature (Oral)','36.5–37.5 °C'],['Oxygen Saturation (SpO2)','95–100 %'],['Blood Pressure (Normal)','< 120/80 mmHg'],['Pain Scale','0–10 (0 = None, 7–10 = Severe)']].forEach(function(it){
+      var row=el('div',null,'ref-item');row.appendChild(el('strong',it[0]));row.appendChild(el('span',it[1]));list.appendChild(row);
+    });
+    body.appendChild(list);
+  }else if(tab==='labs'){
+    var list=el('div',null,'ref-item-list');
+    Object.keys(LAB_REFS).forEach(function(k){
+      var row=el('div',null,'ref-item');row.appendChild(el('strong',k.toUpperCase().replace('_',' ')));row.appendChild(el('span',LAB_REFS[k].ref));list.appendChild(row);
+    });
+    body.appendChild(list);
+  }else if(tab==='abbr'){
+    var list=el('div',null,'ref-item-list');
+    [['PO','By mouth (فموياً)'],['IV / IM / SC','Intravenous / Intramuscular / Subcutaneous'],['BID / TID / QID','2x / 3x / 4x daily'],['PRN','As needed (عند الحاجة)'],['NPO','Nothing by mouth (صائم)'],['STAT','Immediately (فوراً)'],['AC / PC','Before / After meals'],['HS','At bedtime (عند النوم)']].forEach(function(it){
+      var row=el('div',null,'ref-item');row.appendChild(el('strong',it[0]));row.appendChild(el('span',it[1]));list.appendChild(row);
+    });
+    body.appendChild(list);
+  }
+  s.appendChild(body);
+  var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome();};s.appendChild(homeBtn);
+  m.appendChild(s);window.scrollTo(0,0);
+}
+
+/* ====== مساقات الأسئلة ====== */
+function renderCourses(){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('semesters');
+  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+  s.appendChild(el('p','اختر المساق الذي تريده','cat-title'));
+  COURSES.forEach(function(course){var b=el('button',course.label,'cat');b.onclick=function(){openCourse(course)};s.appendChild(b);});
+  var backBtn=el('button','العودة لقسم الفصول الدراسية','alt');backBtn.onclick=function(){renderSemestersHub()};s.appendChild(backBtn);
+  var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome()};s.appendChild(homeBtn);
+  var err=el('p');err.id='err';err.setAttribute('role','alert');s.appendChild(err);
+  s.appendChild(el('div','made by IIO_OI7','brand-home'));m.appendChild(s);window.scrollTo(0,0);
+}
+
+/* ====== صفحة الحالات (مع تنبيه الخصوصية) ====== */
+function renderCaseStep1(){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('semesters');
+  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+  s.appendChild(el('div','تنبيه خصوصية مهم: هذه الأداة للتدريب التعليمي فقط. يُمنع إدخال أي اسم أو رقم ملف أو بيانات حقيقية تعرّف بهوية المريض.','alert-box alert-warn'));
+  s.appendChild(el('p','الخطوة الأولى: اختر التشخيص الطبي أو ابحث عنه','intro'));
+  var search=el('input');search.type='search';search.placeholder='ابحث بالعربي أو الإنجليزي...';s.appendChild(search);
+  var sel=el('select');sel.size=6;s.appendChild(sel);
+  var nextBtn=el('button','التالي: المعطيات السريرية','main');s.appendChild(nextBtn);
+  var backBtn=el('button','العودة لقسم الفصول الدراسية','alt');backBtn.onclick=function(){renderSemestersHub()};s.appendChild(backBtn);
+  var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome()};s.appendChild(homeBtn);
+  function fill(){
+    var q=(search.value||'').trim().toLowerCase();
+    var list=MEDICAL_CASES.filter(function(c){return !q||c.ar.toLowerCase().indexOf(q)!==-1||c.en.toLowerCase().indexOf(q)!==-1;});
+    sel.innerHTML='';
+    list.forEach(function(c,i){var o=document.createElement('option');o.value=c.id;o.textContent=c.ar+' ('+c.en+')';if(i===0)o.selected=true;sel.appendChild(o);});
+    nextBtn.disabled=!list.length;
+  }
+  search.oninput=fill;fill();
+  nextBtn.onclick=function(){var chosen=MEDICAL_CASES.find(function(c){return c.id===sel.value});if(chosen)renderCaseStep2(chosen);};
+  m.appendChild(s);window.scrollTo(0,0);
+}
+
+function getRefForSex(refKey,sex){
+  if(!refKey)return null;
+  if(sex==='female'){if(refKey==='rbc_m')return LAB_REFS.rbc_f;if(refKey==='hb_m')return LAB_REFS.hb_f;if(refKey==='hct_m')return LAB_REFS.hct_f;}
+  return LAB_REFS[refKey]||null;
+}
+
+function makeLabsBlock(title,items,naId,extraPlaceholder,extraId,getSex){
+  var block=el('div',null,'rect-block'),head=el('div',null,'rect-head');head.appendChild(document.createTextNode(title));
+  var naLbl=document.createElement('label');naLbl.className='na-label';var cb=document.createElement('input');cb.type='checkbox';cb.id=naId;
+  naLbl.appendChild(cb);naLbl.appendChild(document.createTextNode('غير متوفرة (All N/A)'));head.appendChild(naLbl);block.appendChild(head);
+  var grid=el('div',null,'chip-grid'),rows=[];
+  items.forEach(function(item){
+    var row=el('div',null,'item-row'),top=el('div',null,'item-top');top.appendChild(el('div',item.label,'item-title'));
+    var refObj=getRefForSex(item.refKey,getSex()),refBadge=el('div',refObj?'Normal: '+refObj.ref:'Result','item-ref');top.appendChild(refBadge);row.appendChild(top);
+    var ctrl=el('div',null,'item-controls'),inp=document.createElement('input');inp.type='text';inp.className='res-inp';inp.placeholder='اكتب النتيجة...';
+    var naCb=document.createElement('input');naCb.type='checkbox';var naItemLbl=document.createElement('label');naItemLbl.className='na-item';naItemLbl.appendChild(naCb);naItemLbl.appendChild(document.createTextNode('غير متوفر'));
+    ctrl.appendChild(inp);ctrl.appendChild(naItemLbl);row.appendChild(ctrl);
+    var interp=el('div','','interp-tag');row.appendChild(interp);
+    function refreshInterp(){
+      var curRef=getRefForSex(item.refKey,getSex());refBadge.textContent=curRef?'Normal: '+curRef.ref:'Result';
+      if(naCb.checked||cb.checked){interp.className='interp-tag';interp.textContent='';return;}
+      var num=parseFloat(inp.value);if(!curRef||isNaN(num)){interp.className='interp-tag';interp.textContent='';return;}
+      if(num>curRef.max){interp.className='interp-tag hi';interp.textContent=curRef.hi+' — مرتفع';}
+      else if(num<curRef.min){interp.className='interp-tag lo';interp.textContent=curRef.lo+' — منخفض';}
+      else{interp.className='interp-tag ok';interp.textContent='Normal — طبيعي';}
+    }
+    naCb.onchange=function(){inp.disabled=naCb.checked;if(naCb.checked)inp.value='';refreshInterp();};
+    inp.oninput=refreshInterp;grid.appendChild(row);rows.push({item:item,inp:inp,naCb:naCb,refreshInterp:refreshInterp});
+  });
+  block.appendChild(grid);
+  var extraWrap=el('div',null,'extra-wrap'),extraInp=document.createElement('input');extraInp.type='text';extraInp.id=extraId;extraInp.placeholder=extraPlaceholder;extraWrap.appendChild(extraInp);block.appendChild(extraWrap);
+  cb.onchange=function(){rows.forEach(function(r){r.inp.disabled=r.naCb.disabled=cb.checked;if(cb.checked){r.inp.value='';r.naCb.checked=false;}r.refreshInterp();});extraInp.disabled=cb.checked;if(cb.checked)extraInp.value='';};
+  block._refreshAll=function(){rows.forEach(function(r){r.refreshInterp();});};
+  block._getSelected=function(){if(cb.checked)return null;var arr=[];rows.forEach(function(r){if(r.naCb.checked){arr.push(r.item.label+': غير متوفر');return;}var val=r.inp.value.trim();if(val)arr.push(r.item.label+': '+val);});var ex=extraInp.value.trim();if(ex)arr.push(ex);return arr.length?arr:[];};
+  return block;
+}
+
+function makeYesNoBlock(title,items,naId,extraPlaceholder,extraId){
+  var block=el('div',null,'rect-block'),head=el('div',null,'rect-head');head.appendChild(document.createTextNode(title));
+  var naLbl=document.createElement('label');naLbl.className='na-label';var cb=document.createElement('input');cb.type='checkbox';cb.id=naId;naLbl.appendChild(cb);naLbl.appendChild(document.createTextNode('غير متوفرة (All N/A)'));head.appendChild(naLbl);block.appendChild(head);
+  var grid=el('div',null,'chip-grid'),rows=[];
+  items.forEach(function(txt){
+    var row=el('div',null,'item-row'),top=el('div',null,'item-top');top.appendChild(el('div',txt,'item-title'));
+    var grp=el('div',null,'yn-group'),yesBtn=el('button','نعم (Yes)','yn-btn yes'),noBtn=el('button','لا (No)','yn-btn no'),naBtn=el('button','غير متوفر','yn-btn na');
+    yesBtn.type=noBtn.type=naBtn.type='button';var state={val:null};
+    function setVal(v){state.val=(state.val===v)?null:v;yesBtn.classList.toggle('active',state.val==='yes');noBtn.classList.toggle('active',state.val==='no');naBtn.classList.toggle('active',state.val==='na');}
+    yesBtn.onclick=function(){setVal('yes');};noBtn.onclick=function(){setVal('no');};naBtn.onclick=function(){setVal('na');};
+    grp.appendChild(yesBtn);grp.appendChild(noBtn);grp.appendChild(naBtn);top.appendChild(grp);row.appendChild(top);grid.appendChild(row);rows.push({label:txt,state:state,btns:[yesBtn,noBtn,naBtn]});
+  });
+  block.appendChild(grid);
+  var extraWrap=el('div',null,'extra-wrap'),extraInp=document.createElement('input');extraInp.type='text';extraInp.id=extraId;extraInp.placeholder=extraPlaceholder;extraWrap.appendChild(extraInp);block.appendChild(extraWrap);
+  cb.onchange=function(){rows.forEach(function(r){r.btns.forEach(function(b){b.disabled=cb.checked;if(cb.checked)b.classList.remove('active');});if(cb.checked)r.state.val=null;});extraInp.disabled=cb.checked;if(cb.checked)extraInp.value='';};
+  block._getSelected=function(){if(cb.checked)return null;var arr=[];rows.forEach(function(r){if(r.state.val==='yes')arr.push(r.label+': نعم (Yes)');else if(r.state.val==='no')arr.push(r.label+': لا (No)');else if(r.state.val==='na')arr.push(r.label+': غير متوفر');});var ex=extraInp.value.trim();if(ex)arr.push(ex);return arr.length?arr:[];};
+  return block;
+}
+
+function makeImagingBlock(title,items,naId,extraPlaceholder,extraId){
+  var block=el('div',null,'rect-block'),head=el('div',null,'rect-head');head.appendChild(document.createTextNode(title));
+  var naLbl=document.createElement('label');naLbl.className='na-label';var cb=document.createElement('input');cb.type='checkbox';cb.id=naId;naLbl.appendChild(cb);naLbl.appendChild(document.createTextNode('غير متوفرة (All N/A)'));head.appendChild(naLbl);block.appendChild(head);
+  var grid=el('div',null,'chip-grid'),rows=[];
+  items.forEach(function(txt){
+    var row=el('div',null,'item-row'),top=el('div',null,'item-top');top.appendChild(el('div',txt,'item-title'));row.appendChild(top);
+    var ctrl=el('div',null,'item-controls'),box=document.createElement('input');box.type='checkbox';var lbl=document.createElement('label');lbl.className='na-item';lbl.appendChild(box);lbl.appendChild(document.createTextNode('موجود'));
+    var naCb=document.createElement('input');naCb.type='checkbox';var naL=document.createElement('label');naL.className='na-item';naL.appendChild(naCb);naL.appendChild(document.createTextNode('غير متوفر'));
+    var note=document.createElement('input');note.type='text';note.className='res-inp';note.placeholder='النتيجة / ملاحظة...';note.disabled=true;
+    box.onchange=function(){if(box.checked)naCb.checked=false;note.disabled=!box.checked;if(!box.checked)note.value='';};
+    naCb.onchange=function(){if(naCb.checked){box.checked=false;note.disabled=true;note.value='';}};
+    ctrl.appendChild(lbl);ctrl.appendChild(naL);ctrl.appendChild(note);row.appendChild(ctrl);grid.appendChild(row);rows.push({label:txt,box:box,naCb:naCb,note:note});
+  });
+  block.appendChild(grid);
+  var extraWrap=el('div',null,'extra-wrap'),extraInp=document.createElement('input');extraInp.type='text';extraInp.id=extraId;extraInp.placeholder=extraPlaceholder;extraWrap.appendChild(extraInp);block.appendChild(extraWrap);
+  cb.onchange=function(){rows.forEach(function(r){r.box.disabled=r.naCb.disabled=cb.checked;r.note.disabled=true;if(cb.checked){r.box.checked=false;r.naCb.checked=false;r.note.value='';}});extraInp.disabled=cb.checked;if(cb.checked)extraInp.value='';};
+  block._getSelected=function(){if(cb.checked)return null;var arr=[];rows.forEach(function(r){if(r.naCb.checked)arr.push(r.label+': غير متوفر');else if(r.box.checked)arr.push(r.note.value.trim()?r.label+': '+r.note.value.trim():r.label);});var ex=extraInp.value.trim();if(ex)arr.push(ex);return arr.length?arr:[];};
+  return block;
+}
+
+function renderCaseStep2(c){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('semesters');
+  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+  s.appendChild(el('div','تنبيه خصوصية: لا تُدخل أي اسم أو رقم ملف أو بيانات حقيقية تعرّف بهوية المريض.','alert-box alert-warn'));
+  s.appendChild(el('p','المعطيات السريرية (Clinical Data) — '+c.ar+' ('+c.en+')','intro'));
+
+  var vsBlock=el('div',null,'rect-block'),vsHead=el('div',null,'rect-head');vsHead.appendChild(document.createTextNode('العلامات الحيوية والألم (Vital Signs, Age, Sex & BP)'));
+  var naVsLbl=document.createElement('label');naVsLbl.className='na-label';var cbVs=document.createElement('input');cbVs.type='checkbox';cbVs.id='na_vs';naVsLbl.appendChild(cbVs);naVsLbl.appendChild(document.createTextNode('غير متوفرة'));vsHead.appendChild(naVsLbl);vsBlock.appendChild(vsHead);
+  var demo=el('div',null,'demo-grid');
+  var ageCell=el('div');ageCell.appendChild(el('div','العمر (Age - سنوات)','k'));var ageInp=document.createElement('input');ageInp.type='number';ageInp.id='f_age';ageInp.min=0;ageInp.max=120;ageInp.placeholder='مثال: 50';ageCell.appendChild(ageInp);demo.appendChild(ageCell);
+  var sexCell=el('div');sexCell.appendChild(el('div','الجنس (Sex)','k'));var sexSel=document.createElement('select');sexSel.id='f_sex';[['male','ذكر (Male)'],['female','أنثى (Female)']].forEach(function(pair){var o=document.createElement('option');o.value=pair[0];o.textContent=pair[1];sexSel.appendChild(o);});sexCell.appendChild(sexSel);demo.appendChild(sexCell);
+  vsBlock.appendChild(demo);
+
+  var strip=el('div',null,'vs-strip');
+  var fields=[{id:'f_hr',type:'hr',k:'النبض (HR)',hint:'Normal: 60–100 /min',ph:'مثال: 80',t:'number'},{id:'f_rr',type:'rr',k:'التنفس (RR)',hint:'Normal: 12–20 /min',ph:'مثال: 16',t:'number'},{id:'f_temp',type:'temp',k:'الحرارة (Temp °C)',hint:'Normal: 36.5–37.5°C',ph:'مثال: 37.0',t:'number'},{id:'f_spo2',type:'spo2',k:'الأكسجين (SpO2 %)',hint:'Normal: ≥ 95%',ph:'مثال: 98',t:'number'},{id:'f_pain',type:'pain',k:'شدة الألم (Pain 0–10)',hint:'0–10',ph:'0–10',t:'number'}];
+  var vitalTags={},painBadges={},fieldInputs={};
+  fields.forEach(function(f){
+    var cell=el('div',null,'vs-cell');cell.appendChild(el('div',f.k,'k'));
+    var inp=document.createElement('input');inp.type=f.t;inp.id=f.id;inp.placeholder=f.ph;if(f.id==='f_temp')inp.step='0.1';if(f.id==='f_pain'){inp.min=0;inp.max=10;}cell.appendChild(inp);fieldInputs[f.id]=inp;
+    if(f.type==='pain'){var pills=el('div',null,'pain-pills');[['mild','Mild (1–3)'],['mod','Moderate (4–6)'],['sev','Severe (7–10)']].forEach(function(p){var badge=el('span',p[1],'auto-badge');painBadges[p[0]]=badge;pills.appendChild(badge);});cell.appendChild(pills);}
+    var tag=el('div','','interp-tag');vitalTags[f.type]=tag;cell.appendChild(tag);cell.appendChild(el('div',f.hint,'hint'));strip.appendChild(cell);
+  });
+  vsBlock.appendChild(strip);
+
+  var bpBox=el('div',null,'bp-box'),bpRefLine=el('div','مرجع الضغط حسب العمر: اختر العمر لتحديث القيم','desc');bpBox.appendChild(bpRefLine);
+  var bpInp=document.createElement('input');bpInp.type='text';bpInp.id='f_bp';bpInp.placeholder='اكتب قراءة الضغط (مثال: 120/80)...';bpBox.appendChild(bpInp);
+  var bpBadges={},bpStrip=el('div',null,'bp-pills');[['normal','Normal'],['elevated','Elevated'],['stage1','Stage 1 HTN'],['stage2','Stage 2 HTN'],['crisis','Crisis'],['low','Hypotension']].forEach(function(b){var badge=el('span',b[1],'auto-badge');bpBadges[b[0]]=badge;bpStrip.appendChild(badge);});bpBox.appendChild(bpStrip);
+  var bpAutoLine=el('div','تصنيف الضغط التلقائي من الموقع: —','bp-auto');bpBox.appendChild(bpAutoLine);vsBlock.appendChild(bpBox);s.appendChild(vsBlock);
+
+  var labsBlock=makeLabsBlock('الفحوصات المخبرية (Laboratory Tests)',c.labs,'na_labs','فحوصات مخبرية إضافية مع نتيجتها...','f_labs_extra',function(){return sexSel.value;});s.appendChild(labsBlock);
+  var imgBlock=makeImagingBlock('الصور والتصوير الطبي (Imaging & Diagnostics)',c.imaging,'na_img','صور أو ملاحظات إضافية...','f_img_extra');s.appendChild(imgBlock);
+  var phyBlock=makeYesNoBlock('الفحص البدني (Physical Examination)',c.physical,'na_phy','ملاحظات إضافية للفحص البدني...','f_phy_extra');s.appendChild(phyBlock);
+  var symBlock=makeYesNoBlock('الأعراض المهمة (Symptoms)',c.symptoms,'na_sym','أعراض أو ملاحظات أخرى...','f_sym_extra');s.appendChild(symBlock);
+
+  var chosenBpCat='';
+  function updateVitalsAndRef(){
+    var age=ageInp.value===''?null:Number(ageInp.value),ref=getBpRefByAge(age);
+    bpRefLine.textContent='الفئة العمرية: '+ref.label+' — الأدنى: '+ref.minBp+' | الطبيعي: '+ref.normBp+' | الأعلى: '+ref.maxBp;
+    fields.forEach(function(f){var raw=fieldInputs[f.id].value,tag=vitalTags[f.type];if(cbVs.checked||raw===''){tag.className='interp-tag';tag.textContent='';return;}var res=interpretVital(f.type,Number(raw));if(!res.label){tag.className='interp-tag';tag.textContent='';return;}tag.className='interp-tag '+res.cls;tag.textContent=res.label;});
+    var painRaw=fieldInputs.f_pain.value,pVal=cbVs.checked||painRaw===''?null:Number(painRaw);Object.keys(painBadges).forEach(function(k){painBadges[k].classList.remove('active');});
+    if(pVal!==null&&!isNaN(pVal)){if(pVal>=7)painBadges.sev.classList.add('active');else if(pVal>=4)painBadges.mod.classList.add('active');else if(pVal>=1)painBadges.mild.classList.add('active');}
+    var bpInfo=cbVs.checked?{code:'',label:'—',cls:''}:classifyBp(bpInp.value);chosenBpCat=bpInfo.label;Object.keys(bpBadges).forEach(function(k){bpBadges[k].classList.remove('active');});if(bpInfo.code&&bpBadges[bpInfo.code])bpBadges[bpInfo.code].classList.add('active');
+    bpAutoLine.className='interp-tag'+(bpInfo.cls?' '+bpInfo.cls:'');bpAutoLine.style.display='block';bpAutoLine.textContent='تصنيف الضغط التلقائي من الموقع: '+bpInfo.label;
+    if(labsBlock&&labsBlock._refreshAll)labsBlock._refreshAll();
+  }
+  ageInp.oninput=updateVitalsAndRef;sexSel.onchange=updateVitalsAndRef;bpInp.oninput=updateVitalsAndRef;fields.forEach(function(f){fieldInputs[f.id].oninput=updateVitalsAndRef;});
+  cbVs.onchange=function(){var off=cbVs.checked;[ageInp,sexSel,bpInp].forEach(function(x){x.disabled=off;if(off&&x.tagName==='INPUT')x.value='';});fields.forEach(function(f){var x=fieldInputs[f.id];x.disabled=off;if(off)x.value='';});updateVitalsAndRef();};
+
+  var goBtn=el('button','التالي: اختبار الأولوية (Priority Test)','main');
+  goBtn.onclick=function(){var off=cbVs.checked;var v={age:off||ageInp.value===''?null:Number(ageInp.value),sex:sexSel.value,hr:off||!fieldInputs.f_hr.value?null:Number(fieldInputs.f_hr.value),rr:off||!fieldInputs.f_rr.value?null:Number(fieldInputs.f_rr.value),temp:off||!fieldInputs.f_temp.value?null:Number(fieldInputs.f_temp.value),spo2:off||!fieldInputs.f_spo2.value?null:Number(fieldInputs.f_spo2.value),pain:off||!fieldInputs.f_pain.value?null:Number(fieldInputs.f_pain.value),bp:off?null:(bpInp.value.trim()||null),bpCat:off?null:chosenBpCat,labs:labsBlock._getSelected(),img:imgBlock._getSelected(),phy:phyBlock._getSelected(),sym:symBlock._getSelected()};renderCaseStep3(c,v);};
+  s.appendChild(goBtn);var backBtn=el('button','العودة لاختيار التشخيص الطبي','alt');backBtn.onclick=function(){renderCaseStep1()};s.appendChild(backBtn);m.appendChild(s);updateVitalsAndRef();window.scrollTo(0,0);
+}
+
+function renderCaseStep3(c,v){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('semesters');
+  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+  s.appendChild(el('p','الخطوة الثالثة: اختر التشخيص التمريضي الذي تراه أولوية','intro'));
+  var sel=el('select');c.diagnoses.forEach(function(d,i){var o=document.createElement('option');o.value=i;o.textContent=d.dx;sel.appendChild(o);});s.appendChild(sel);
+  var cmpBtn=el('button','مقارنة باختيار النظام','main'),solBtn=el('button','إظهار الحل مباشرة','alt'),res=el('div');s.appendChild(cmpBtn);s.appendChild(solBtn);s.appendChild(res);
+  function showResults(studentChoice){
+    res.innerHTML='';var top=c.diagnoses[0];
+    if(studentChoice!==null){var ok=Number(studentChoice)===0;res.appendChild(el('div',ok?'اختيارك مطابق لأولوية النظام.':'اختيارك مختلف عن أولوية النظام: '+top.dx,ok?'alert-box alert-ok':'alert-box alert-bad'));}
+    res.appendChild(el('div','ليش اخترناه؟ '+top.reason,'note-box'));
+    c.diagnoses.forEach(function(d,i){var card=el('div',null,'dx-card');card.appendChild(el('h4',(i+1)+'. '+d.dx));card.appendChild(el('p','r/t: '+d.rt,'desc'));card.appendChild(el('p','Goal: '+d.goal,'desc'));card.appendChild(el('p','Outcome: '+d.outcome,'desc'));var ul=document.createElement('ul');d.interventions.forEach(function(it){var li=document.createElement('li');li.textContent=it;ul.appendChild(li);});card.appendChild(ul);res.appendChild(card);});
+  }
+  cmpBtn.onclick=function(){showResults(sel.value)};solBtn.onclick=function(){showResults(null)};
+  var homeBtn=el('button','العودة لقسم الفصول الدراسية','alt');homeBtn.onclick=function(){renderSemestersHub()};s.appendChild(homeBtn);
+  var mainBtn=el('button','العودة للصفحة الرئيسية','alt');mainBtn.onclick=function(){renderHome()};s.appendChild(mainBtn);
+  m.appendChild(s);window.scrollTo(0,0);
+}
+
+function openCourse(course){
+  if(IS_MAINTENANCE)return;
+  setActiveNav('semesters');
+  if(!course.ready){var er=$('err');if(er)er.textContent=course.note||'أسئلة هذا المساق لم تُضف بعد.';return;}
+  currentCourseId=course.id;currentCourseLabel=course.label;
+  var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+  s.appendChild(el('p','المساق: '+course.label,'intro'));
+  var inp=el('input');inp.type='text';inp.id='name';inp.placeholder='اسمك الثلاثي';inp.value=studentName;s.appendChild(inp);
+  s.appendChild(el('p','اختر الموضوع الذي تريد البدء به:','cat-title'));
+  course.cats.forEach(function(c){var b=el('button',c.label,'cat');b.onclick=function(){begin(c.id,c.label)};s.appendChild(b);});
+  var backBtn=el('button','العودة لاختيار المساق','alt');backBtn.onclick=function(){renderCourses()};s.appendChild(backBtn);
+  var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome()};s.appendChild(homeBtn);
+  var err=el('p');err.id='err';err.setAttribute('role','alert');s.appendChild(err);
+  s.appendChild(el('div','made by IIO_OI7','brand-home'));m.appendChild(s);window.scrollTo(0,0);
+}
+
+function begin(catId,catLabel){
+  if(IS_MAINTENANCE)return;
+  var nameInput=$('name');studentName=nameInput?nameInput.value:'';
+  if(!studentName.trim()){var er=$('err');if(er)er.textContent='اكتب اسمك الثلاثي';return;}
+  var buttons=document.querySelectorAll('button.cat');buttons.forEach(function(x){x.disabled=true});
+  $('err').textContent='';currentCat=catId;currentCatLabel=catLabel;
+  call(function(d){studentKey=d.key;data=d;idx=0;sessionAnswers={};renderQ();},
+       function(e){$('err').textContent=e.message;buttons.forEach(function(x){x.disabled=false});}).start(studentName,catId);
+}
+
+function makeExitBtn(){
+  var b=el('button','مغادرة وعرض النتيجة النهائية','exit'),armed=false;
+  b.onclick=function(){if(armed)return send(true);armed=true;b.textContent='اضغط مرة ثانية لتأكيد المغادرة وحفظ نتيجتك';};
+  return b;
+}
+
+function renderQ(){
+  if(IS_MAINTENANCE)return;
+  var q=data.questions[idx],total=data.questions.length,m=$('main');m.innerHTML='';
+  var wrap=el('div',null,'sub-page');
+  var s=el('section',null,'en');s.appendChild(el('p',q.q));
+  var fb=el('div'),nextBtn=el('button',idx+1<total?'السؤال التالي':'عرض النتيجة النهائية','main');nextBtn.style.display='none';
+  var btns=[];
+  q.o.forEach(function(opt){
+    var b=el('button',opt.t,'opt');
+    b.onclick=function(){
+      sessionAnswers[q.i]=opt.t;
+      btns.forEach(function(x){x.disabled=true;if(x.textContent===q.correct)x.classList.add('right');});
+      fb.innerHTML='';
+      if(opt.t===q.correct){fb.className='fb ok';fb.textContent='إجابة صحيحة ✔';}
+      else{
+        b.classList.add('wrong');fb.className='fb no';fb.appendChild(el('div','إجابة خاطئة — الصحيحة: '+q.correct));
+        if(opt.w){var ww=el('div',null,'exp');ww.appendChild(el('b','ليش إجابتك خطأ: '));ww.appendChild(document.createTextNode(opt.w));fb.appendChild(ww);}
+        if(q.exp){var wr=el('div',null,'exp');wr.appendChild(el('b','ليش الإجابة الصحيحة صح: '));wr.appendChild(document.createTextNode(q.exp));fb.appendChild(wr);}
+      }
+      nextBtn.style.display='block';
+    };
+    btns.push(b);s.appendChild(b);
+  });
+  s.appendChild(fb);nextBtn.onclick=function(){idx++;if(idx<total)renderQ();else send(false)};
+  wrap.appendChild(s);wrap.appendChild(nextBtn);
+  if(idx+1<total)wrap.appendChild(makeExitBtn());
+  wrap.appendChild(el('div','IIO_OI7','brand-wm'));
+  var errP=el('p');errP.id='err';wrap.appendChild(errP);m.appendChild(wrap);window.scrollTo(0,0);
+}
+
+function send(isEarly){
+  if(sending)return;sending=true;
+  var buttons=document.querySelectorAll('button');buttons.forEach(function(x){x.disabled=true});
+  call(function(r){
+    sending=false;var m=$('main');m.innerHTML='';var s=el('section',null,'sub-page');
+    s.appendChild(el('div','IIO_OI7','brand-top'));
+    if(r.answered>0){s.appendChild(el('h2','نتيجتك: '+r.score+' من '+r.answered));s.appendChild(el('p','عدد الأسئلة التي قدّمتها: '+r.answered));if(r.bestNote)s.appendChild(el('div',r.bestNote,'note-box'));}
+    else{s.appendChild(el('h2','لم تقم بحل أي سؤال بعد'));}
+    if(r.hasMore){
+      var contBtn=el('button','استكمال الاختبار','main');
+      contBtn.onclick=function(){contBtn.disabled=true;call(function(d){studentKey=d.key;data=d;idx=0;sessionAnswers={};renderQ();},function(e){contBtn.disabled=false;var er=$('err');if(er)er.textContent=e.message;}).start(studentName,currentCat);};
+      s.appendChild(contBtn);
+    }
+    var homeBtn=el('button','العودة للصفحة الرئيسية','alt');homeBtn.onclick=function(){renderHome()};s.appendChild(homeBtn);
+    s.appendChild(el('div','صلِّ على النبي قبل الخروج - واستعن بالله','salawat'));
+    m.appendChild(s);var errP=el('p');errP.id='err';m.appendChild(errP);window.scrollTo(0,0);
+  },function(e){
+    sending=false;buttons.forEach(function(x){x.disabled=false});
+    var er=$('err');if(er)er.textContent=e.message+' (جرّب مرة ثانية)';
+  }).submit(studentKey,currentCat,sessionAnswers,isEarly);
+}
+
+/* ====== فحص الحالة أولاً ثم المتابعة كل 25 ثانية ====== */
+checkMaintenanceStatus(true);
+setInterval(function(){ checkMaintenanceStatus(false); }, 25000);
+</script>
+</body>
+</html>
